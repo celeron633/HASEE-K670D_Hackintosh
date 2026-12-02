@@ -31,7 +31,6 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | SMCBatteryManager | 1.3.8 | 替代 ACPIBatteryManager |
 | AppleALC | 1.9.8 | Tahoe 内置声卡限制见下文 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
-| CPUFriend | 1.3.0 | 已更新但禁用，连同旧 DataProvider 一起停用 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
 | itlwm | 2.3.0 | 配合 HeliPort 1.5.0，不使用 AirportItlwm |
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
@@ -39,7 +38,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
 | USBPorts | 本机原始映射 | 保留 11 个端口，仅更新机型匹配 |
 
-完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。旧版禁用组件保留在磁盘上，不代表正在加载，也不再单独升级。
+完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 15 个顶层 Kext；回退文件从 Git 历史恢复。
 
 ## 已做的配置调整
 
@@ -47,9 +46,9 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 - SMBIOS 从 MacBookPro15,2 调整为 Tahoe 支持的 Coffee Lake 机型 MacBookPro16,1，生成新的序列号、MLB 和 UUID，保留原 ROM。不要将本机标识复制给其他机器。
 - USBPorts 的 model 和 personality 名同步改为 MacBookPro16,1，端口布局及内部设备标识不变；关闭 XhciPortLimit。
 - 设置 DisableIoMapper=true，避免初次安装时 Intel 无线等驱动受到 VT-d / AppleVTD 映射影响。
-- 禁用 AirportBrcmFixup、BrcmBluetoothInjector、BrcmFirmwareData、BrcmPatchRAM3，换成 IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup；不加载 IntelBluetoothInjector。
-- ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动保持禁用，避免两套驱动同时接管设备。
-- 禁用 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
+- 移除 AirportBrcmFixup、BrcmBluetoothInjector、BrcmFirmwareData、BrcmPatchRAM3，换成 IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup；不加载 IntelBluetoothInjector。BlueToolFixup 虽来自 BrcmPatchRAM 项目，但也是当前 Intel 蓝牙组合的一部分。
+- ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动及配置条目已移除，避免两套驱动同时接管设备。
+- 移除 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
 - BIOS 负责关闭独显，移除 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
 - 保留 SecureBootModel=Disabled、原 SIP 设置及原有其余启动参数；没有添加全局测试版绕过参数。
 
@@ -90,7 +89,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 2. 准备 Tahoe 26 安装 U 盘，将本项目 BOOT 和 OC 整体复制为 U 盘上的 `EFI/BOOT` 和 `EFI/OC`。不要只替换 OpenCore.efi。
 3. 首次启动优先连接网线，准备 USB 键盘/鼠标作为输入备用。先测试 U 盘引导，确认正常后再备份并替换系统盘 EFI。
 4. 安装进入系统后安装 HeliPort 1.5.0 管理 Wi-Fi；本地副本位于项目同级的 `HeliPort-1.5.0.dmg`。
-5. 若内置输入回退：禁用 VoodooPS2Controller 及其全部插件，重新启用原 ApplePS2SmartTouchPad 的三个条目。若电池回退：禁用 SMCBatteryManager，启用原 ACPIBatteryManager。两套不要同时加载。
+5. 若内置输入或电池驱动需要回退，先从 Git 提交 `2048757` 恢复对应旧 Kext 和配置条目，再禁用替代驱动、启用旧驱动。输入设备需同时处理主 Kext 及插件；电池的两套驱动也不要同时加载。
 
 完整回退应恢复整套 BOOT、OC，避免版本混用。项目同级已有两个备份：
 
@@ -122,6 +121,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 - 2021/11/13：OC 0.7.5，macOS 10.15.7。
 - 2026/12/02：OC 1.0.8；更新 Kext，准备 i5-9500 / AC 3160 的 Tahoe 26 全新安装测试配置。旧电池问题待实测。
 - 2026/12/03：审核 ACPI，移除旧 CPU 频率表、UIAC 和独显补丁，修正 ALS0、USBX 与 PNLF。
+- 2026/12/03：清理 8 个停用 Kext、10 条加载配置，同步精简版本清单。
 
 ## Original author
 

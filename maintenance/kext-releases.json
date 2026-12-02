@@ -84,21 +84,6 @@
       }
     },
     {
-      "repository": "https://github.com/acidanthera/CPUFriend",
-      "release": "1.3.0",
-      "url": "https://github.com/acidanthera/CPUFriend/releases/download/1.3.0/CPUFriend-1.3.0-RELEASE.zip",
-      "archive_sha256": "37645d960f0b3c958cfd0a8a041160532267ec535c4979897123df89c7dbdcde",
-      "bundles": {
-        "CPUFriend": {
-          "version": "1.3.0",
-          "files": {
-            "Contents/Info.plist": "b90e630a3462b2f2916e70249aa06cfdc2f5aee79e54c150ccf52e17a0181f8b",
-            "Contents/MacOS/CPUFriend": "36c3897684642942bd0dc60f20ecdf002aa375ce1788fa0cefc5e7282418dd76"
-          }
-        }
-      }
-    },
-    {
       "repository": "https://github.com/acidanthera/NVMeFix",
       "release": "1.1.3",
       "url": "https://github.com/acidanthera/NVMeFix/releases/download/1.1.3/NVMeFix-1.1.3-RELEASE.zip",
