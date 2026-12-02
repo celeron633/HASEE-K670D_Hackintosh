@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-03",
+  "compiler": "ACPICA iASL 20251212",
+  "compiler_source": "https://github.com/open-acpica/acpica/releases/download/20251212/iasl.exe",
+  "compiler_sha256": "da1a0eb1cdc401608b4eb8a411a1ec853326b71992e3e652aa3af74b2d24f18f",
+  "original_checks": [
+    {
+      "file": "SSDT-ALS0.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-ARTC.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-Cpu0Ist.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-DDGPU_V2.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 4294967295
+    },
+    {
+      "file": "SSDT-EC-USBX.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-PLUG.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-PNLF.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-SBUS.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    },
+    {
+      "file": "SSDT-UIAC.aml",
+      "checksum_valid": true,
+      "length_valid": true,
+      "compile_exit": 0
+    }
+  ],
+  "retained": {
+    "SSDT-ALS0.aml": {
+      "modified": true,
+      "sha256": "a70c14ccdc61ddef46c0e95614b03499594c3c9673fa7c56fbc059490eae0955",
+      "source": "maintenance/acpi/SSDT-ALS0.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 1 Optimizations",
+      "source_sha256": "e0d1317f6e4f2d8ccf6807403562a2b0e8a275bf14ddedc3e5b69e5d31d928fe"
+    },
+    "SSDT-ARTC.aml": {
+      "modified": false,
+      "sha256": "2de7f4128268d5d841b84e3a4549c66c3ec569e6b32a0cb6e93c4ec491ca53aa",
+      "source": "maintenance/acpi/SSDT-ARTC.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations",
+      "source_sha256": "3279c41ca8279ddac4825d877cba0da306b48dea02bac844e1b63ceb04f896f3"
+    },
+    "SSDT-EC-USBX.aml": {
+      "modified": true,
+      "sha256": "53afe4ecfc851c9ac299c8cdbed1540c35405285387206e75ae8ac948c960096",
+      "source": "maintenance/acpi/SSDT-EC-USBX.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations",
+      "source_sha256": "cda016b05ae5c43fcbec54f114969518a390f66e8fcdf3d244f3aebbf4725860"
+    },
+    "SSDT-PLUG.aml": {
+      "modified": false,
+      "sha256": "24c4c7a77b7c3a5125519c97751e5f1c7db6f03597cac72f756faa9c64b03029",
+      "source": "maintenance/acpi/SSDT-PLUG.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 3 Remarks, 0 Optimizations",
+      "source_sha256": "6eacb405a8190f04c5ae589b6a19c07aa186e9b095390ea5f88c12d178f131dc"
+    },
+    "SSDT-PNLF.aml": {
+      "modified": true,
+      "sha256": "da07575c7d5390b7013d065dfecffb6fcf495c3a6ac65b2c10e5b61894b042d5",
+      "source": "maintenance/acpi/SSDT-PNLF.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations",
+      "source_sha256": "f2aa3db293d1281df13175cb0e8180ab7c61b80934dc983881b208b06e6905d1"
+    },
+    "SSDT-SBUS.aml": {
+      "modified": false,
+      "sha256": "7647559ac83d12816c592f2e07bd641e2bcda423019810701d5233e2cb7259d4",
+      "source": "maintenance/acpi/SSDT-SBUS.dsl",
+      "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations",
+      "source_sha256": "2636a03290ed528bca6eae7469b4742e5fdc05303d4ce64ceeffdb9315d03d6f"
+    }
+  },
+  "removed": [
+    "SSDT-Cpu0Ist.aml",
+    "SSDT-DDGPU_V2.aml",
+    "SSDT-UIAC.aml"
+  ],
+  "limitations": [
+    "No original firmware DSDT/SSDT dump supplied; namespace conflicts and actual device paths remain unverified.",
+    "No target-hardware boot or sleep/wake test performed."
+  ]
+}

@@ -3,7 +3,7 @@
 ## 当前目标
 
 **macOS Tahoe 26 全新安装测试配置，OpenCore 1.0.8 RELEASE / X64。**
-更新日期：2026-12-02。已通过静态校验，尚未在目标机器实际启动，不能视为完整验证的 Tahoe EFI。
+更新日期：2026-12-03。已通过静态校验，尚未在目标机器实际启动，不能视为完整验证的 Tahoe EFI。
 
 macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经用户确认，目标改为 Tahoe 26。
 
@@ -50,17 +50,39 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 - 禁用 AirportBrcmFixup、BrcmBluetoothInjector、BrcmFirmwareData、BrcmPatchRAM3，换成 IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup；不加载 IntelBluetoothInjector。
 - ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动保持禁用，避免两套驱动同时接管设备。
 - 禁用 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
-- BIOS 负责关闭独显，禁用 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
+- BIOS 负责关闭独显，移除 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
 - 保留 SecureBootModel=Disabled、原 SIP 设置及原有其余启动参数；没有添加全局测试版绕过参数。
 
 ## 保留的硬件调校与待实测项
 
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。未盲目更换 framebuffer 或连接器布局；Tahoe 下需验证内屏、加速、亮度和 HDMI。
-- SSDT-Cpu0Ist、SSDT-PLUG 等原有 ACPI 表仍保留。CPUFriend 停用不代表 CPU 电源管理已经完成优化；后续按 i5-9500 的实际频率、温度和睡眠表现评估这些旧表。
+- 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。后续需确认 X86PlatformPlugin 挂载及 i5-9500 的频率、温度和睡眠表现。
 - **内置音频：Tahoe 已移除 AppleHDA。AppleALC 更新后仍可能没有扬声器、耳机或麦克风。** 原 layout-id=29 保留，未附带或注入来源不明的 AppleHDA，也未修改系统卷。安装后再选择恢复 AppleHDA 等方案；USB 音频可用于临时测试。
 - Wi-Fi 使用 itlwm + HeliPort。安装器/恢复环境不能依赖 HeliPort，首次安装优先连接有线网络。Intel 无线不保证 AirDrop 等 Continuity 功能。
 - 蓝牙连接能力、唤醒及 AC 3160 的兼容性仍需测试；固件异常时先完全关机再开机。旧 USB 映射内已有内部端口，但仍需核实蓝牙实际所在端口。
 - 新 VoodooPS2 的触控板手势、点击和键盘快捷键，以及 SMCBatteryManager 的电量/充电状态需要实测。电池的原有满电开机识别问题不承诺已修复。
+
+## ACPI 审核（2026-12-03）
+
+逐一检查了原有 9 张表的长度、校验和、反编译及重新编译结果。ACPI 补丁没有必须随 OpenCore 一起升级的版本号，按实际作用和固件匹配情况处理。
+
+| 补丁 | 处理 | 原因 / 待确认事项 |
+| --- | --- | --- |
+| SSDT-Cpu0Ist | 移除，同时撤销两条 CPU 删表规则 | 包含写死的 LPSS/TPSS、2900 MHz 常规最高档及 0x28 倍频控制值，不是 i5-9500 的定制表；改走 PLUG/XCPM，恢复固件原表 |
+| SSDT-UIAC | 移除 | 定义 UIA00000/RMCF，供 USBInjectAll 读取；当前没有该驱动，已有 USBPorts 的 11 端口映射 |
+| SSDT-DDGPU_V2 | 移除 | BIOS 已负责关闭独显；旧表包含多个通用 GPU 路径，独立回编译还缺少一个父 Scope 声明，不能作为本机精确补丁 |
+| SSDT-PLUG | 保留原 AML | 向 `\\_PR.CPU0` 注入 plugin-type=1；需原始 DSDT 确认该对象仍是 Processor，安装后检查 X86PlatformPlugin |
+| SSDT-PNLF | 小幅修正 | 删除与 _HID 并存的无用 _ADR=0，消除编译警告；保留 _UID=0x10 和现有背光行为，不盲目切换 CFL 背光参数 |
+| SSDT-ALS0 | 更新 | 保留虚拟光线传感器，增加 Darwin-only _STA，不向其他系统暴露虚拟 ALS；它不等同于真实自动亮度传感器 |
+| SSDT-EC-USBX | 更新 | 为 USBX 增加 Darwin-only _STA；保留假 EC 和原 USB 供电值，不禁用笔记本真实 EC |
+| SSDT-ARTC | 暂保留原 AML | 在 macOS 下关闭原 RTC、添加替代 ARTC。是否必要，以及 RTC 是否已有 _STA，必须对照原始 DSDT，不能因 CPU 是九代就直接换 AWAC 补丁 |
+| SSDT-SBUS | 保留原 AML，属于可选项 | 添加 BUS0/DVL0 的 SMBus 兼容设备；不是 USB 映射，也不是必需的启动补丁。需确认固件没有同名对象 |
+
+保留表的可读源码在 `maintenance/acpi/`，审查和编译结果在 `maintenance/acpi-review.json`。使用 ACPICA iASL 20251212；修改后的 3 张表已重新编译，其余 3 张表保持原始二进制。当前 6 张表均可编译，0 错误、0 警告；PLUG 有 3 条未使用方法参数的提示，不影响其转发接口。
+
+目前仓库没有目标机器 BIOS 的原始 DSDT/SSDT，无法验证外部设备路径、同名方法冲突和固件变化。尤其需要核实 `LPCB.EC` 是否已存在、`RTC._STA` 是否重复、CPU0 的对象类型。USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200；本轮保留曾经可用的数值，待实机查看最终合并属性再统一，避免凭空改动充电能力。
+
+参考：[PLUG/XCPM](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/Universal/plug.md)、[USBInjectAll/UIAC](https://github.com/RehabMan/OS-X-USB-Inject-All)、[OpenCore ACPI 示例](https://github.com/acidanthera/OpenCorePkg/tree/1.0.8/Docs/AcpiSamples/Source)。
 
 ## 安装与回退
 
@@ -74,6 +96,8 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 
 - `HASEE-K670D_Hackintosh-before-OC-1.0.8.zip`：最初的 OC 0.7.5 项目。
 - `HASEE-K670D-before-Tahoe-kext-upgrade.zip`：已升级 OC 1.0.8，但尚未更换 Kext / SMBIOS 的状态。
+
+后续改动使用 Git 回退，不再额外创建备份。本轮 ACPI 清理前版本为 `0aeb982`。之前生成的测试 ZIP 不会自动跟随仓库更新，测试本轮配置请从当前仓库复制 BOOT、OC。
 
 ## 验证
 
@@ -97,6 +121,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 - 2021/11/08：通过 USB 映射修复即时唤醒问题。
 - 2021/11/13：OC 0.7.5，macOS 10.15.7。
 - 2026/12/02：OC 1.0.8；更新 Kext，准备 i5-9500 / AC 3160 的 Tahoe 26 全新安装测试配置。旧电池问题待实测。
+- 2026/12/03：审核 ACPI，移除旧 CPU 频率表、UIAC 和独显补丁，修正 ALS0、USBX 与 PNLF。
 
 ## Original author
 

@@ -1,9 +1,10 @@
 {
   "opencore_validation": "No issues found (1.0.8)",
-  "enabled_references": 30,
+  "enabled_references": 28,
   "kext_files_verified": 41,
   "dependency_order": "passed",
   "usb_port_count": 11,
   "usb_model_match": "passed",
-  "hardware_boot_test": "not performed"
+  "hardware_boot_test": "not performed",
+  "acpi_review": "6 retained tables: checksums, lengths, source compilation passed; firmware namespace unverified"
 }
