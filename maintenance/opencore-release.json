@@ -1,0 +1,29 @@
+{
+  "version": "1.0.8",
+  "source": "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.8/OpenCore-1.0.8-RELEASE.zip",
+  "archive_sha256": "2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b",
+  "files": {
+    "BOOT/BOOTx64.efi": "d0163dfbe5d2ea46aececd7d7349acfa5b75dfed2993e8489816f3dda71914c8",
+    "OC/OpenCore.efi": "9ef21f9d846a992c030fa5858736a6d9efa70a3b4ad88b8d747338bb457b14d4",
+    "OC/Drivers/OpenCanopy.efi": "a92af4a7f6bbafb30abe0605a02d8746cafd7aa3006cf5fbc0b0ee9e795da879",
+    "OC/Drivers/OpenHfsPlus.efi": "ebc5d139ecfae078dcd618e72e7b2e229de5d60cca3d5edfef995e2f43b7ed31",
+    "OC/Drivers/OpenLinuxBoot.efi": "41427ae9f78dbd53dcfbf9021d77f4675092c5774bffd533a46928d73ddf3adb",
+    "OC/Drivers/OpenPartitionDxe.efi": "6aaeb09f548395a51456a713479fc4913f21ce51751bf931e9a849d9a79ef791",
+    "OC/Drivers/OpenRuntime.efi": "c67be56660047237360df5eb7f080a2b13129d68e829bee9ad0230e45d516be8",
+    "OC/Drivers/OpenUsbKbDxe.efi": "62aba2c97b0a422304e71fb59bb0013e9198fe07acd40b725abc7894a4fe7262",
+    "OC/Tools/BootKicker.efi": "6bdd8fcc6dec26144e85f223abda608c70d3f8896ace1059fe3c44917238373d",
+    "OC/Tools/ChipTune.efi": "6f126267c459124c22dcb5d2c42cd3c30703f606a784c5323e43aafdc5fd3f6b",
+    "OC/Tools/CleanNvram.efi": "2d1a18b99d3c3effaa83457cfa5ccfdf3cdf205b2b989db7a2daefd2218869b6",
+    "OC/Tools/ControlMsrE2.efi": "2758dbb3f101548f91a50268f59033f1804e6c01d628a1dde3475f8f9941d6f5",
+    "OC/Tools/CsrUtil.efi": "34f0a75e01ecffe1b1e25171b0a40543044380915d44a49a5eda331260c50f02",
+    "OC/Tools/GopStop.efi": "7ebe2af896b7209ed5338d82fad7236f04f8afbf4d68287a7efea4a992654108",
+    "OC/Tools/KeyTester.efi": "3baac2c8923a8f268fe23ef4acbab29ec5119fdd2e76c333bcd8854b823f67f3",
+    "OC/Tools/MmapDump.efi": "c2c9c6c81c841cc074fc66cbd6cc29ba6682419e37c54bedde5127e51f97dead",
+    "OC/Tools/OpenControl.efi": "4038ee3d771fffcafa2a742da5d57dc2c4cbaf3fa8add69f38d964f7d8161d12",
+    "OC/Tools/OpenShell.efi": "15c3b2a0cffecf8865525daa1b590d2605a6c8e093f93019608e750d37db3791",
+    "OC/Tools/ResetSystem.efi": "a6dd3ca034b57ede087d69f888301e3a2c7cd03043bc3cbf5607e2b0195c7af3",
+    "OC/Tools/RtcRw.efi": "42c45d54c19e3693f6dcdd49b2c4350e6e58ba1c701fdb991a3b22003c39b78b",
+    "OC/Tools/TpmInfo.efi": "364d36f8fa0c322a92ca840f9d29d1f10adb67b3bf2251df321c38a75d7b57a6",
+    "OC/Drivers/ResetNvramEntry.efi": "3c34cd3a6cdfbbaf9c548c59058e9537dbd527f8e9b82261153386e49329879d"
+  }
+}
