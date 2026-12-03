@@ -76,10 +76,11 @@
     },
     "SSDT-EC-USBX.aml": {
       "modified": true,
-      "sha256": "53afe4ecfc851c9ac299c8cdbed1540c35405285387206e75ae8ac948c960096",
+      "sha256": "42aedbe670afd23e49341091e2cc8c325e4c92b34b3f5bea188210dbaa1e3b48",
       "source": "maintenance/acpi/SSDT-EC-USBX.dsl",
       "compile_summary": "Compilation successful. 0 Errors, 0 Warnings, 0 Remarks, 0 Optimizations",
-      "source_sha256": "cda016b05ae5c43fcbec54f114969518a390f66e8fcdf3d244f3aebbf4725860"
+      "source_sha256": "e6960aa62b97fad78a052734cb4f87b5230b845c21114f40edb4cd227fa90e87",
+      "firmware_fix": "Removed duplicate dummy LPCB.EC; USBX methods and power values preserved."
     },
     "SSDT-PLUG.aml": {
       "modified": false,
@@ -109,7 +110,16 @@
     "SSDT-UIAC.aml"
   ],
   "limitations": [
-    "No original firmware DSDT/SSDT dump supplied; namespace conflicts and actual device paths remain unverified.",
+    "Firmware templates inspected; runtime ACPI dump still required to confirm published and dynamically loaded tables.",
     "No target-hardware boot or sleep/wake test performed."
-  ]
+  ],
+  "firmware_review": {
+    "source": "after_v2.bin",
+    "sha256": "20b521dddc473096be1fe51bc5ae87e0c09940333888435637c590a6bbe57493",
+    "tables_extracted": 36,
+    "all_checksums_valid": true,
+    "all_disassembled": true,
+    "report": "maintenance/firmware-acpi-review.md",
+    "ec_conflict": "Resolved: removed dummy LPCB.EC from SSDT-EC-USBX; original filename retained; native EC untouched."
+  }
 }

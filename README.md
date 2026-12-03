@@ -70,16 +70,18 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | SSDT-Cpu0Ist | 移除，同时撤销两条 CPU 删表规则 | 包含写死的 LPSS/TPSS、2900 MHz 常规最高档及 0x28 倍频控制值，不是 i5-9500 的定制表；改走 PLUG/XCPM，恢复固件原表 |
 | SSDT-UIAC | 移除 | 定义 UIA00000/RMCF，供 USBInjectAll 读取；当前没有该驱动，已有 USBPorts 的 11 端口映射 |
 | SSDT-DDGPU_V2 | 移除 | BIOS 已负责关闭独显；旧表包含多个通用 GPU 路径，独立回编译还缺少一个父 Scope 声明，不能作为本机精确补丁 |
-| SSDT-PLUG | 保留原 AML | 向 `\\_PR.CPU0` 注入 plugin-type=1；需原始 DSDT 确认该对象仍是 Processor，安装后检查 X86PlatformPlugin |
+| SSDT-PLUG | 保留原 AML | 向 `\\_PR.CPU0` 注入 plugin-type=1；after_v2 固件 DSDT 已确认路径和 Processor 类型匹配，安装后检查 X86PlatformPlugin |
 | SSDT-PNLF | 小幅修正 | 删除与 _HID 并存的无用 _ADR=0，消除编译警告；保留 _UID=0x10 和现有背光行为，不盲目切换 CFL 背光参数 |
 | SSDT-ALS0 | 更新 | 保留虚拟光线传感器，增加 Darwin-only _STA，不向其他系统暴露虚拟 ALS；它不等同于真实自动亮度传感器 |
-| SSDT-EC-USBX | 更新 | 为 USBX 增加 Darwin-only _STA；保留假 EC 和原 USB 供电值，不禁用笔记本真实 EC |
-| SSDT-ARTC | 暂保留原 AML | 在 macOS 下关闭原 RTC、添加替代 ARTC。是否必要，以及 RTC 是否已有 _STA，必须对照原始 DSDT，不能因 CPU 是九代就直接换 AWAC 补丁 |
-| SSDT-SBUS | 保留原 AML，属于可选项 | 添加 BUS0/DVL0 的 SMBus 兼容设备；不是 USB 映射，也不是必需的启动补丁。需确认固件没有同名对象 |
+| SSDT-EC-USBX | 已修正 | after_v2 分析确认假 EC 与原生 EC 重名，已删除假 EC，仅保留 USBX；保留原文件名、Darwin-only _STA 和供电值 |
+| SSDT-ARTC | 暂保留原 AML | 在 macOS 下关闭原 RTC、添加替代 ARTC；after_v2 原生 RTC 没有 _STA，不存在该项重名。替换是否必要仍待实测，不因 CPU 是九代就换 AWAC 补丁 |
+| SSDT-SBUS | 保留原 AML，属于可选项 | 添加 BUS0/DVL0 的 SMBus 兼容设备；after_v2 父路径匹配，未发现同名定义。不是 USB 映射，也不是必需的启动补丁 |
 
 保留表的可读源码在 `maintenance/acpi/`，审查和编译结果在 `maintenance/acpi-review.json`。使用 ACPICA iASL 20251212；修改后的 3 张表已重新编译，其余 3 张表保持原始二进制。当前 6 张表均可编译，0 错误、0 警告；PLUG 有 3 条未使用方法参数的提示，不影响其转发接口。
 
-目前仓库没有目标机器 BIOS 的原始 DSDT/SSDT，无法验证外部设备路径、同名方法冲突和固件变化。尤其需要核实 `LPCB.EC` 是否已存在、`RTC._STA` 是否重复、CPU0 的对象类型。USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200；本轮保留曾经可用的数值，待实机查看最终合并属性再统一，避免凭空改动充电能力。
+已对用户确认正在使用的 `after_v2.bin` 完成固件静态提取：1 张 DSDT、35 张 SSDT 模板均通过长度、校验和检查及反编译。**已移除 SSDT-EC-USBX 中与原生 `LPCB.EC` 重名的假 EC，仅保留 USBX，重新编译并通过 OC 1.0.8 校验。** 文件名和配置引用不变，真实 EC 保持原样。CPU0 的 Processor 类型和路径匹配，原生 RTC 没有 `_STA`；SBUS 父路径存在，未发现 BUS0/DVL0、PNLF、ALS0、USBX 同名定义。详细证据、电池初始化线索、验证与回退说明见 [固件 ACPI 对照](maintenance/firmware-acpi-review.md)。其余不确定项未修改；固件模板不等于启动后的最终 ACPI 表，电池问题是否改善仍需实测。
+
+USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200；保留曾经可用的数值，待实机查看最终合并属性再统一，避免凭空改动充电能力。
 
 参考：[PLUG/XCPM](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/Universal/plug.md)、[USBInjectAll/UIAC](https://github.com/RehabMan/OS-X-USB-Inject-All)、[OpenCore ACPI 示例](https://github.com/acidanthera/OpenCorePkg/tree/1.0.8/Docs/AcpiSamples/Source)。
 
