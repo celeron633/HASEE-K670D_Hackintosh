@@ -3,7 +3,7 @@
 ## 当前目标
 
 **macOS Tahoe 26 全新安装测试配置，OpenCore 1.0.8 RELEASE / X64。**
-更新日期：2026-12-03。已通过静态校验，尚未在目标机器实际启动，不能视为完整验证的 Tahoe EFI。
+更新日期：2026-12-03。已在目标机器进入 macOS 26.7.3；亮度滑块有效，用户确认 USB 兼容修正后恢复，Fn 亮度键仍无效，不能视为完整验证的 Tahoe EFI。
 
 macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经用户确认，目标改为 Tahoe 26。
 
@@ -84,6 +84,12 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200；保留曾经可用的数值，待实机查看最终合并属性再统一，避免凭空改动充电能力。
 
 参考：[PLUG/XCPM](https://github.com/dortania/Getting-Started-With-ACPI/blob/master/Universal/plug.md)、[USBInjectAll/UIAC](https://github.com/RehabMan/OS-X-USB-Inject-All)、[OpenCore ACPI 示例](https://github.com/acidanthera/OpenCorePkg/tree/1.0.8/Docs/AcpiSamples/Source)。
+
+## USB：Tahoe 兼容修复
+
+实机日志确认 8086:a12f / AppleUSBXHCISPT 已匹配旧映射，但没有端口节点，随后进入 D3/Off。按 [USBMap 上游实现](https://github.com/corpnewt/USBMap/blob/master/USBMapInjectorEdit.py)，为 11 个端口补齐 `usb-port-number` 和 `usb-port-type`，保留旧字段、布局、匹配条件及供电值。来源与 SHA-256 见 `maintenance/usbports-tahoe.json`。
+
+用户已确认 USB 恢复；各端口速率、内部设备和睡眠唤醒尚未完整验证。部署时完整替换 `OC/Kexts/USBPorts.kext`；回退则恢复修改前的完整 Kext。
 
 ## 安装与回退
 

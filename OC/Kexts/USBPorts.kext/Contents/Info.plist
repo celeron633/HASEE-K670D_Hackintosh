@@ -47,7 +47,9 @@
 				<key>kUSBWakePowerSupply</key>
 				<integer>3200</integer>
 				<key>port-count</key>
-				<data>GAAAAA==</data>
+				<data>
+				GAAAAA==
+				</data>
 				<key>ports</key>
 				<dict>
 					<key>HS01</key>
@@ -57,7 +59,15 @@
 						<key>name</key>
 						<string>HS01</string>
 						<key>port</key>
-						<data>AQAAAA==</data>
+						<data>
+						AQAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						AQAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>HS02</key>
 					<dict>
@@ -66,7 +76,15 @@
 						<key>name</key>
 						<string>HS02</string>
 						<key>port</key>
-						<data>AgAAAA==</data>
+						<data>
+						AgAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						AgAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>255</integer>
 					</dict>
 					<key>HS03</key>
 					<dict>
@@ -75,7 +93,15 @@
 						<key>name</key>
 						<string>HS03</string>
 						<key>port</key>
-						<data>AwAAAA==</data>
+						<data>
+						AwAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						AwAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>255</integer>
 					</dict>
 					<key>HS06</key>
 					<dict>
@@ -84,7 +110,15 @@
 						<key>name</key>
 						<string>HS06</string>
 						<key>port</key>
-						<data>BgAAAA==</data>
+						<data>
+						BgAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						BgAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>HS09</key>
 					<dict>
@@ -93,7 +127,15 @@
 						<key>name</key>
 						<string>HS09</string>
 						<key>port</key>
-						<data>CQAAAA==</data>
+						<data>
+						CQAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						CQAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>HS11</key>
 					<dict>
@@ -102,7 +144,15 @@
 						<key>name</key>
 						<string>HS11</string>
 						<key>port</key>
-						<data>CwAAAA==</data>
+						<data>
+						CwAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						CwAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>SS01</key>
 					<dict>
@@ -111,7 +161,15 @@
 						<key>name</key>
 						<string>SS01</string>
 						<key>port</key>
-						<data>EQAAAA==</data>
+						<data>
+						EQAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						EQAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>SS02</key>
 					<dict>
@@ -120,7 +178,15 @@
 						<key>name</key>
 						<string>SS02</string>
 						<key>port</key>
-						<data>EgAAAA==</data>
+						<data>
+						EgAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						EgAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>SS04</key>
 					<dict>
@@ -129,7 +195,15 @@
 						<key>name</key>
 						<string>SS04</string>
 						<key>port</key>
-						<data>FAAAAA==</data>
+						<data>
+						FAAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						FAAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>SS06</key>
 					<dict>
@@ -138,7 +212,15 @@
 						<key>name</key>
 						<string>SS06</string>
 						<key>port</key>
-						<data>FgAAAA==</data>
+						<data>
+						FgAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						FgAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 					<key>SS08</key>
 					<dict>
@@ -147,7 +229,15 @@
 						<key>name</key>
 						<string>SS08</string>
 						<key>port</key>
-						<data>GAAAAA==</data>
+						<data>
+						GAAAAA==
+						</data>
+						<key>usb-port-number</key>
+						<data>
+						GAAAAA==
+						</data>
+						<key>usb-port-type</key>
+						<integer>3</integer>
 					</dict>
 				</dict>
 			</dict>

@@ -1,0 +1,11 @@
+{
+  "component": "USBPorts.kext",
+  "revision": "local-tahoe-keys-1",
+  "source": "Original machine-specific 11-port map; Tahoe key normalization follows corpnewt USBMapInjectorEdit.py normalize_keys",
+  "reference": "https://github.com/corpnewt/USBMap/blob/master/USBMapInjectorEdit.py",
+  "changes": "Add usb-port-number and usb-port-type; preserve all original port numbers, connector types and matching properties",
+  "files": {
+    "OC/Kexts/USBPorts.kext/Contents/Info.plist": "a3c5327cfce83cb3d42f0f2b644f38ffe77a290525f8acc6d10c039573fc5462"
+  },
+  "hardware_validation": "User confirms USB restored after update; per-port speeds, internal devices and sleep/wake not yet verified"
+}

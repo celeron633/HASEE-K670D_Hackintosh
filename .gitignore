@@ -25,3 +25,7 @@ opencore-*.txt
 SysReport/
 nvram.plist
 nvram.fallback
+
+# Local hardware diagnostic captures
+hackintosh-diag.txt
+hackintosh-usb-detail.txt
