@@ -87,7 +87,7 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 
 ## 安装与回退
 
-1. BIOS 关闭独显、关闭固件 Secure Boot，使用 UEFI 启动；其余先沿用原来能启动的设置。
+1. 按 [本机 BIOS 设置清单](maintenance/bios-settings.md) 核对独显关闭、CFG Lock 关闭、固件 Secure Boot 关闭、UEFI/CSM 和 AHCI 等项目；文档包含 after_v2 菜单定位、当前 EFI 的依赖及回退步骤，不确定项保留现状。
 2. 准备 Tahoe 26 安装 U 盘，将本项目 BOOT 和 OC 整体复制为 U 盘上的 `EFI/BOOT` 和 `EFI/OC`。不要只替换 OpenCore.efi。
 3. 首次启动优先连接网线，准备 USB 键盘/鼠标作为输入备用。先测试 U 盘引导，确认正常后再备份并替换系统盘 EFI。
 4. 安装进入系统后安装 HeliPort 1.5.0 管理 Wi-Fi；本地副本位于项目同级的 `HeliPort-1.5.0.dmg`。
