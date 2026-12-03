@@ -1,12 +1,13 @@
 {
   "opencore_validation": "No issues found (1.0.8)",
-  "enabled_references": 28,
-  "kext_files_verified": 39,
+  "enabled_references": 30,
+  "kext_files_verified": 41,
   "dependency_order": "passed",
   "usb_port_count": 11,
   "usb_model_match": "passed",
-  "hardware_boot_test": "User booted macOS 26.7.3; USB restored after compatibility fix; Fn brightness unresolved",
-  "acpi_review": "6 retained AML tables pass length/checksum checks; USBX-only fix compiled and disassembled successfully; native EC duplicate removed; runtime validation pending",
+  "hardware_boot_test": "User booted updated EFI on 26.7.3; USB restored, Fn brightness keys still fail",
+  "acpi_review": "7 enabled AML tables pass checksums; BKEY revision 4 compiles and disassembles with no errors/warnings; DSDT rename patterns unchanged",
   "kext_cleanup": "8 disabled top-level bundles and 10 config entries removed; enabled entries unchanged",
+  "brightness_keys": "BKEY revision 4 decodes runtime-confirmed OEM2 06/07 to down/up; no debug markers; final direction test pending",
   "usb_tahoe_keys": "User confirms USB restored; all-port speeds and sleep/wake not yet verified"
 }

@@ -1,0 +1,41 @@
+{
+  "revision": 4,
+  "firmware_dsdt_sha256": "b01d6c895e1775a9a17f5bf8cf71856850ee7c71bc8c0f4d9ebd9eba1e0805fe",
+  "source": "after_v2 DSDT _SB.PCI0.LPCB.EC._Q11/_Q12; SaSsdt GFX0.DD1F",
+  "reason": "Runtime evidence: both keys enter Q12; ordered down/up samples contain OEM2 0x06/0x07. Decode OEM2 instead of assuming Q12 always means up.",
+  "compiler": "ACPICA iASL 20251212",
+  "compile_result": "0 errors, 0 warnings, 0 remarks",
+  "patches": [
+    {
+      "method": "_Q11",
+      "find": "14430c5f51313100",
+      "replace": "14430c5851313100",
+      "matches_in_firmware_dsdt": 1
+    },
+    {
+      "method": "_Q12",
+      "find": "14430c5f51313200",
+      "replace": "14430c5851313200",
+      "matches_in_firmware_dsdt": 1
+    }
+  ],
+  "files": {
+    "maintenance/acpi/SSDT-BKEY.dsl": "e62663ac66cc6a1d7d3ed2aaedbcda43e228009c56b329854fd8b92413fcd966",
+    "OC/ACPI/SSDT-BKEY.aml": "8aac887e459aacbd56beae3d46bf98cf4d3fd972c0a133dd19f600870ebfeb0e"
+  },
+  "hardware_validation": "Revision 4 direction fix pending user reboot test; diagnostic event values verified on hardware",
+  "rollback": "Disable SSDT-BKEY AND both paired DSDT renames together; retain BrightnessKeys and USB fix",
+  "runtime_observations": [
+    {
+      "user_action": "brightness down",
+      "method": "_Q12",
+      "OEM2": "0x06"
+    },
+    {
+      "user_action": "brightness up",
+      "method": "_Q12",
+      "OEM2": "0x07"
+    }
+  ],
+  "behavior": "Darwin Q12 reads OEM2 once: 06 => Notify 87; 07 => Notify 86; unknown or other OS => original XQ12; no EC writes or diagnostic markers"
+}

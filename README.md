@@ -36,9 +36,10 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
+| BrightnessKeys | 1.0.3 | 官方 RELEASE；接收 ACPI 亮度键通知，依赖 Lilu；待实测 |
 | USBPorts | 本机原始映射 | 保留 11 个端口，仅更新机型匹配 |
 
-完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 15 个顶层 Kext；回退文件从 Git 历史恢复。
+完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 16 个顶层 Kext；回退文件从 Git 历史恢复。
 
 ## 已做的配置调整
 
@@ -90,6 +91,16 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 实机日志确认 8086:a12f / AppleUSBXHCISPT 已匹配旧映射，但没有端口节点，随后进入 D3/Off。按 [USBMap 上游实现](https://github.com/corpnewt/USBMap/blob/master/USBMapInjectorEdit.py)，为 11 个端口补齐 `usb-port-number` 和 `usb-port-type`，保留旧字段、布局、匹配条件及供电值。来源与 SHA-256 见 `maintenance/usbports-tahoe.json`。
 
 用户已确认 USB 恢复；各端口速率、内部设备和睡眠唤醒尚未完整验证。部署时完整替换 `OC/Kexts/USBPorts.kext`；回退则恢复修改前的完整 Kext。
+
+## Fn 亮度键：按本机 OEM2 事件区分方向
+
+升级前使用 ApplePS2Keyboard 4.6.8，当前使用 VoodooPS2 2.3.7。亮度滑块正常，但直接加入 BrightnessKeys 仍未收到通知；加入本机 BKEY 后按键有反应，却都加亮度。实机追踪确认：减、加键都进入 `_Q12`，对应 `EC.OEM2=0x06/0x07`。不能仅按方法名判定方向。
+
+当前启用官方 BrightnessKeys 1.0.3 RELEASE（位于 Lilu 之后），配合 `SSDT-BKEY.aml` revision 4：macOS 下 `_Q12` 读取一次 OEM2，0x06 发送减亮度通知 0x87，0x07 发送加亮度通知 0x86；未知值、非 macOS 或目标节点缺失时调用原方法。保留 `_Q11` 的减亮度语义，不写 EC 寄存器、不改 PNLF。两条 DSDT 方法头重命名在 after_v2 中各唯一匹配，必须与新表成对启停。来源、事件证据及哈希见 `maintenance/brightness-keys-review.json`。
+
+部署：同步替换 `OC/config.plist`、`OC/ACPI/SSDT-BKEY.aml` 和完整 `OC/Kexts/BrightnessKeys.kext`。从 DEBUG 测试退出时使用本仓库的正式文件，不再使用仓库外追踪表。重启后从中间亮度分别测试 Fn+F8 减、Fn+F9 加及连续调节。**静态校验已通过，最终方向修正仍待实机确认。**
+
+回退：同时禁用 SSDT-BKEY 和两条配套重命名；需要撤销 BrightnessKeys 时再禁用其 Kernel/Add 条目并移除完整 Kext。USB 修复可独立保留。历史调试包的来源和哈希记录于 `maintenance/brightness-keys-debug.json`，调试包及运行日志不纳入版本控制。
 
 ## 安装与回退
 

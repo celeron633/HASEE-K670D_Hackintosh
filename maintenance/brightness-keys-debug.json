@@ -1,0 +1,19 @@
+{
+  "purpose": "Historical diagnostic overlay provenance; not deployed by repository EFI",
+  "release": "1.0.3 DEBUG",
+  "source": "https://github.com/acidanthera/BrightnessKeys/releases/download/1.0.3/BrightnessKeys-1.0.3-DEBUG.zip",
+  "archive_sha256": "ac3b7ed0f752f08d78b29b4be4477180911c96c9888b6abce83894d1bb857518",
+  "files": {
+    "OC/Kexts/BrightnessKeys.kext/Contents/Info.plist": "dcb67af7ba32d861ce548bb5856797bcd51c23ef662335fdb10865650d7b4e5a",
+    "OC/Kexts/BrightnessKeys.kext/Contents/MacOS/BrightnessKeys": "a4fa833bd349fb1471be20a99b610a0baedab0da0747611e897a3d92717e8d26",
+    "SSDT-BKEY-trace.dsl": "7432b879f97ff152b402a1badc9fbb8f9c87102f2b4011ec8cba0ae139091d95",
+    "OC/ACPI/SSDT-BKEY.aml": "6e98348b516b8b1585cbc8562e433587bcbfbc7fdd7d1ece32d5c8c7d413b2ee"
+  },
+  "runtime_result": "DEBUG tracing confirmed both keys enter Q12, down carries OEM2 06 and up carries 07. Superseded by production BKEY revision 4.",
+  "trace_revision": 3,
+  "trace_markers": {
+    "0xC1": "_Q11 before brightness down",
+    "0xC2": "_Q12 before brightness up",
+    "0x10xx": "Read-only EC.OEM2 hotkey event byte xx"
+  }
+}

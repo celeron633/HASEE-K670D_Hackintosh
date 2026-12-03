@@ -190,6 +190,21 @@
           }
         }
       }
+    },
+    {
+      "repository": "https://github.com/acidanthera/BrightnessKeys",
+      "release": "1.0.3",
+      "url": "https://github.com/acidanthera/BrightnessKeys/releases/download/1.0.3/BrightnessKeys-1.0.3-RELEASE.zip",
+      "archive_sha256": "c9a80f6275e39c18886087a70ba0fe615ce45f83b7afa254b74335f7a92b8544",
+      "bundles": {
+        "BrightnessKeys": {
+          "version": "1.0.3",
+          "files": {
+            "Contents/Info.plist": "dcb67af7ba32d861ce548bb5856797bcd51c23ef662335fdb10865650d7b4e5a",
+            "Contents/MacOS/BrightnessKeys": "74c5cbc2dbeba0aec76f53582c350d7d2b42dc93f23a81884f288805c7add662"
+          }
+        }
+      }
     }
   ]
 }
