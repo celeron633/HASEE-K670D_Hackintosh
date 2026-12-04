@@ -119,7 +119,7 @@
     "tables_extracted": 36,
     "all_checksums_valid": true,
     "all_disassembled": true,
-    "report": "maintenance/firmware-acpi-review.md",
+    "report": "docs/firmware-acpi-review.md",
     "ec_conflict": "Resolved: removed dummy LPCB.EC from SSDT-EC-USBX; original filename retained; native EC untouched."
   }
 }

@@ -1,6 +1,6 @@
 {
   "purpose": "Read-only AC._DSM boot snapshot; no _PSR replacement; production config unchanged",
-  "firmware": "after_v2, see firmware-acpi-review.md",
+  "firmware": "after_v2, see docs/firmware-acpi-review.md",
   "compiler": "ACPICA iASL 20251212",
   "runtime_test": "User confirmed AC Power, ExternalConnected=Yes, FullyCharged=Yes, IsCharging=No, Amperage=0 after reboot; unplug/replug, non-full charging and sleep/wake pending",
   "files": {

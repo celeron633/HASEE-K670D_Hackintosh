@@ -1,5 +1,7 @@
 # BIOS 设置清单：after_v2 / Tahoe 26
 
+[返回文档目录](README.md)
+
 适用：HASEE K670D / W650KK 系列，i5-9500、UHD 630、Intel AC 3160，当前仓库 OpenCore 1.0.8 配置。更新日期：2026-12-03。
 
 本清单用于进入 BIOS 后逐项核对，**不是已经读取到的当前设置值**。用户确认正在使用 after_v2，且独显已经关闭；其余设置需以 BIOS 界面为准。先记录原值，只调整与下表目标不符的必要项，不恢复整套 BIOS 默认值。
@@ -61,7 +63,7 @@ VT-d 的例外条件来自上述 Dortania 指南；各 Quirk 的行为以 OpenCo
 1. 拍照或记录原值，优先核对第一张表；已符合目标的项目不动。
 2. 保存后重新进入 BIOS 确认设置，再用 UEFI 测试 U 盘启动。显示、DVMT 和电源管理的可选调整单独进行。
 3. 若某项改变后异常，先恢复该项原值；不要一键加载默认值，以免重新启用独显、CFG Lock 或改变 SATA/启动模式。
-4. 调整 BIOS 不需要重新刷写 after_v2，也不自动要求 Reset NVRAM。EFI 回退按 README 恢复完整 BOOT/OC；Git 不会恢复 BIOS 设置。
+4. 调整 BIOS 不需要重新刷写 after_v2，也不自动要求 Reset NVRAM。EFI 回退按[安装与回退说明](installation.md)恢复完整 BOOT/OC；Git 不会恢复 BIOS 设置。
 5. 能进入 macOS 后，再验证核显加速/亮度、CPU 电源管理、电池和睡眠。设置清单与静态检查不能代替实机结果。
 
 ## 本机证据

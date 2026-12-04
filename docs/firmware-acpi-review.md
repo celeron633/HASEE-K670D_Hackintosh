@@ -1,5 +1,7 @@
 # after_v2.bin 固件 ACPI 对照
 
+[返回文档目录](README.md)
+
 分析及修正日期：2026-12-03。用户确认当前机器使用 `after_v2.bin`。固件静态分析后，已按用户要求修正 EFI 中确定的假 EC 重名问题；未刷写 BIOS 或执行硬件测试。
 
 ## 来源与复现
@@ -39,7 +41,7 @@
 
 保留文件名 `SSDT-EC-USBX.aml`，因此 `OC/config.plist` 的既有路径、启用状态和顺序无需改变。重新编译并替换完整 AML；反编译部署文件确认只有 USBX，没有假 EC 或 LPCB 引用。逐块比较确认 USBX 的 `_DSM`、`_STA` 和全部供电值未改变。
 
-验证：iASL 20251212 编译为 0 错误、0 警告、0 提示；OpenCore 1.0.8 ocvalidate 无问题；28 个启用项及 Kext 内部文件引用有效；六张 AML 的长度和校验和通过；`git diff --check` 通过。源码及 AML 的 SHA-256 已更新至 `acpi-review.json`。
+验证：iASL 20251212 编译为 0 错误、0 警告、0 提示；OpenCore 1.0.8 ocvalidate 无问题；28 个启用项及 Kext 内部文件引用有效；六张 AML 的长度和校验和通过；`git diff --check` 通过。源码及 AML 的 SHA-256 已更新至 `maintenance/acpi-review.json`。
 
 回退时须同时恢复修正前的 AML 和 DSL；配置路径无需调整，但回退将恢复已确认的假 EC 重名问题。未修改其他五张部署 AML、核显参数、USB 映射或供电数值。
 

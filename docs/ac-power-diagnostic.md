@@ -1,5 +1,7 @@
 # 插电状态诊断（2026-12-04）
 
+[返回文档目录](README.md)
+
 **当前部署状态：用户要求直接从仓库 scp，已将 ACDIAG、ACPSR 两张表及配套配置同步到主 `OC/`，并确认插电识别恢复。下文独立测试包及待验证描述为排查过程的历史记录，后续不默认生成 dist 包。** 当前可直接复制 `OC/config.plist`、`OC/ACPI/SSDT-ACDIAG.aml`、`OC/ACPI/SSDT-ACPSR.aml`，重命名与 ACPSR 表必须配套。回退请恢复部署前的 config，再删除不再引用的新增 AML；不要只删除 AML 而保留启用项。
 
 最终实测：用户部署并重启后，pmset 显示 AC Power、100% charged，ExternalConnected=Yes、FullyCharged=Yes、IsCharging=No、Amperage=0。已确认插电满电状态恢复正常；尚未验证拔电、重新插电、非满电充电和睡眠唤醒。结果支持绕过旧 CPU 调节调用的修复方向，但缺少完整错误路径，不能据此归因所有 AE_NOT_FOUND。ACDIAG 仍保留用于后续观察。
@@ -14,7 +16,7 @@ SMCBatteryManager 1.3.8 定时调用适配器 _PSR；返回零或执行失败都
 
 ## 独立诊断包
 
-源码：`acpi/SSDT-ACDIAG.dsl`；编译产物：`diagnostics/SSDT-ACDIAG.aml`；哈希及校验记录：`ac-power-diagnostic.json`。
+源码：`maintenance/acpi/SSDT-ACDIAG.dsl`；编译产物：`maintenance/diagnostics/SSDT-ACDIAG.aml`；哈希及校验记录：`maintenance/ac-power-diagnostic.json`。
 
 诊断表仅向原生 AC 添加 _DSM，在 macOS 请求属性时读取一次快照并输出 `acdiag-*` 属性。不替换 _PSR，不调用 ADJP、_PSS 或 _PPC，不写 EC 或缓存，不更换驱动。检查过的固件模板未发现 AC._DSM；实机最终命名空间仍需验证。主 EFI 不启用此表。
 
@@ -50,10 +52,10 @@ pmset -g batt
 
 PSF1 & 0x30 = 0x20，CFGD & 1 = 1，满足进入旧 CPU 调节相关分支的部分条件；PPFG、B15C、GPSF、IGNR 等实际值未采集，因此这些证据支持 _PSR/ADJP 依赖失败的假设，但尚不证明该分支确实执行或历史 AE_NOT_FOUND 来自此处。
 
-准备最小测试表 `acpi/SSDT-ACPSR.dsl` 和 `diagnostics/SSDT-ACPSR.aml`：仅在 Darwin 下让 _PSR 直接返回原固件 ACFG，跳过附带的 ADJP 调用。保留 ACFG 原有初始化、_Q16 和唤醒更新；没有写死供电状态，没有改为直接读 ADP。其他系统调用重命名后的原方法 XPSR。此测试不能解决可能存在的 ACFG 缓存刷新问题，也不恢复缺失 CPU 方法；若其他固件调用仍依赖它们，相关错误可能继续出现。
+准备最小测试表 `maintenance/acpi/SSDT-ACPSR.dsl` 和 `maintenance/diagnostics/SSDT-ACPSR.aml`：仅在 Darwin 下让 _PSR 直接返回原固件 ACFG，跳过附带的 ADJP 调用。保留 ACFG 原有初始化、_Q16 和唤醒更新；没有写死供电状态，没有改为直接读 ADP。其他系统调用重命名后的原方法 XPSR。此测试不能解决可能存在的 ACFG 缓存刷新问题，也不恢复缺失 CPU 方法；若其他固件调用仍依赖它们，相关错误可能继续出现。
 
 测试包：`dist/ac-power-test.zip`，仍保留 ACDIAG。相比主 EFI，只增加两张测试表、两个 ACPI/Add 项和一条 DSDT 方法定义重命名。相对于上一版诊断包，新增 ACPSR 表及其配置。主 EFI 未修改。
 
 部署：备份当前实际启动 EFI 的 config；复制包内 `EFI/OC/config.plist`、`EFI/OC/ACPI/SSDT-ACDIAG.aml`、`EFI/OC/ACPI/SSDT-ACPSR.aml` 至对应位置，保持插电重启。重命名补丁与 ACPSR 表必须成对启用。运行 `pmset -g batt` 并读取 AppleSmartBattery 的 ExternalConnected、IsCharging、FullyCharged、Amperage。诊断结束后恢复之前的 config，删除本次新增且不再引用的 AML，重启即可回退。
 
-验证：ACPSR 编译 0 错误/警告/提示；重命名模式 `1448055f50535200` 在 after_v2 DSDT 中唯一匹配，替换为 `1448055850535200`，限定 DSDT、Count=1；替换后的 DSDT 成功反编译并确认 AC.XPSR 定义。32 个启用引用及全部启用 AML 长度/校验和通过；诊断配置通过 ocvalidate 1.0.8。配置语义比较确认只增加所述 ACPI 项，身份和其他配置保持原样。SHA-256 见 `ac-power-test.json`。实机供电、拔电和唤醒行为待验证，不将静态校验视为修复成功。
+验证：ACPSR 编译 0 错误/警告/提示；重命名模式 `1448055f50535200` 在 after_v2 DSDT 中唯一匹配，替换为 `1448055850535200`，限定 DSDT、Count=1；替换后的 DSDT 成功反编译并确认 AC.XPSR 定义。32 个启用引用及全部启用 AML 长度/校验和通过；诊断配置通过 ocvalidate 1.0.8。配置语义比较确认只增加所述 ACPI 项，身份和其他配置保持原样。SHA-256 见 `maintenance/ac-power-test.json`。实机供电、拔电和唤醒行为待验证，不将静态校验视为修复成功。
