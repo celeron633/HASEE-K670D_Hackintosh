@@ -1,21 +1,45 @@
-// HASEE W650KK after_v2: runtime routes both brightness keys through _Q12.
-// Observed EC.OEM2: 0x06 = down, 0x07 = up. Read once per event.
+// HASEE W650KK after_v2: enable the firmware's ACPI brightness mode.
+// OEM2 at offset C9 is not a proven direction code; do not map 06/07.
+// WINF bit 0 (offset DA) is set by the original EC _REG for supported OSes.
 // Requires paired, DSDT-only method-definition renames to XQ11/XQ12.
-// Darwin bypasses WINF/OSYS/PSF0/CDDS gating; other OSes keep firmware behavior.
-DefinitionBlock ("", "SSDT", 2, "HASEE", "BKEY", 0x00000004)
+// Other OSes keep the original query methods and never call BKMD.
+DefinitionBlock ("", "SSDT", 2, "HASEE", "BKEY", 0x00000005)
 {
     External (\_SB.PCI0.LPCB.EC, DeviceObj)
-    External (\_SB.PCI0.LPCB.EC.OEM2, FieldUnitObj)
+    External (\_SB.PCI0.LPCB.EC.WINF, FieldUnitObj)
     External (\_SB.PCI0.LPCB.EC.XQ11, MethodObj)
     External (\_SB.PCI0.LPCB.EC.XQ12, MethodObj)
     External (\_SB.PCI0.GFX0.DD1F, DeviceObj)
 
     Scope (\_SB.PCI0.LPCB.EC)
     {
+        // No EC._INI exists in the reviewed after_v2 firmware namespace.
+        Method (_INI, 0, NotSerialized)
+        {
+            If (_OSI ("Darwin"))
+            {
+                BKMD ()
+            }
+        }
+
+        // Return the previous mode. Preserve all other WINF bits.
+        Method (BKMD, 0, Serialized)
+        {
+            Local0 = WINF
+            If (!(Local0 & One))
+            {
+                WINF = (Local0 | One)
+            }
+            Return (Local0 & One)
+        }
+
         Method (_Q11, 0, NotSerialized)
         {
             If (_OSI ("Darwin"))
             {
+                // If firmware reset the mode (e.g. on wake), re-arm it and
+                // discard this ambiguous legacy-mode query, not all keys.
+                If (!BKMD ()) { Return (Zero) }
                 If (CondRefOf (\_SB.PCI0.GFX0.DD1F))
                 {
                     Notify (\_SB.PCI0.GFX0.DD1F, 0x87)
@@ -30,19 +54,11 @@ DefinitionBlock ("", "SSDT", 2, "HASEE", "BKEY", 0x00000004)
         {
             If (_OSI ("Darwin"))
             {
+                If (!BKMD ()) { Return (Zero) }
                 If (CondRefOf (\_SB.PCI0.GFX0.DD1F))
                 {
-                    Local0 = OEM2
-                    If (Local0 == 0x06)
-                    {
-                        Notify (\_SB.PCI0.GFX0.DD1F, 0x87)
-                        Return (Zero)
-                    }
-                    If (Local0 == 0x07)
-                    {
-                        Notify (\_SB.PCI0.GFX0.DD1F, 0x86)
-                        Return (Zero)
-                    }
+                    Notify (\_SB.PCI0.GFX0.DD1F, 0x86)
+                    Return (Zero)
                 }
             }
             XQ12 ()

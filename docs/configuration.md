@@ -24,7 +24,7 @@
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
-| BrightnessKeys | 1.0.3 | 官方 RELEASE；接收 ACPI 亮度键通知，依赖 Lilu；用户确认正常 |
+| BrightnessKeys | 1.0.3 | 官方 RELEASE；依赖 Lilu；配合 BKEY revision 5，用户确认 Fn 亮度问题已修复 |
 | USBPorts | 本机原始映射 | 保留 11 个端口，仅更新机型匹配 |
 
 完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 17 个顶层 Kext；回退文件从 Git 历史恢复。

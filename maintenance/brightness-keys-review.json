@@ -1,8 +1,8 @@
 {
-  "revision": 4,
+  "revision": 5,
   "firmware_dsdt_sha256": "b01d6c895e1775a9a17f5bf8cf71856850ee7c71bc8c0f4d9ebd9eba1e0805fe",
   "source": "after_v2 DSDT _SB.PCI0.LPCB.EC._Q11/_Q12; SaSsdt GFX0.DD1F",
-  "reason": "Runtime evidence: both keys enter Q12; ordered down/up samples contain OEM2 0x06/0x07. Decode OEM2 instead of assuming Q12 always means up.",
+  "reason": "Revision 4 inferred fixed direction codes from only two OEM2 samples; user reports intermittent down and no up. Native firmware initializes WINF bit0 for ACPI brightness mode; replace unsupported OEM2 mapping with mode initialization.",
   "compiler": "ACPICA iASL 20251212",
   "compile_result": "0 errors, 0 warnings, 0 remarks",
   "patches": [
@@ -20,11 +20,11 @@
     }
   ],
   "files": {
-    "maintenance/acpi/SSDT-BKEY.dsl": "e62663ac66cc6a1d7d3ed2aaedbcda43e228009c56b329854fd8b92413fcd966",
-    "OC/ACPI/SSDT-BKEY.aml": "8aac887e459aacbd56beae3d46bf98cf4d3fd972c0a133dd19f600870ebfeb0e"
+    "maintenance/acpi/SSDT-BKEY.dsl": "e6accfaaa5e0ea8cf2d3780a1cdcec79ec0010badee648d4fcca720a5c743288",
+    "OC/ACPI/SSDT-BKEY.aml": "96f4326a227af1fc9f49f4d5b2c3d269da14c8fe0c04075a807b8dc622fbef47"
   },
-  "hardware_validation": "Revision 4 direction fix pending user reboot test; diagnostic event values verified on hardware",
-  "rollback": "Disable SSDT-BKEY AND both paired DSDT renames together; retain BrightnessKeys and USB fix",
+  "hardware_validation": "2026-12-04: user confirms revision 5 fully fixes brightness controls. Live WINF, exact repeat counts and a separate sleep/wake trace were not recorded.",
+  "rollback": "Restore prior BKEY AML and cold boot; EC persistence may require vendor EC reset. Full removal requires disabling BKEY and both renames together.",
   "runtime_observations": [
     {
       "user_action": "brightness down",
@@ -37,5 +37,12 @@
       "OEM2": "0x07"
     }
   ],
-  "behavior": "Darwin Q12 reads OEM2 once: 06 => Notify 87; 07 => Notify 86; unknown or other OS => original XQ12; no EC writes or diagnostic markers"
+  "behavior": "Darwin EC._INI read-modify-writes WINF bit0 only; Q11 down/Q12 up. Re-arm mode if cleared and drop that first ambiguous query. Other OSes call original methods; no changes to BFIX/ACPSR/ACDIAG.",
+  "evidence_limits": "OEM2 06/07 were individual observations, not proven direction codes. Coreboot Clevo field semantics are supporting evidence, not proof of this exact EC firmware.",
+  "references": [
+    "https://github.com/coreboot/coreboot/blob/main/src/ec/clevo/it5570e/acpi/ec_ram.asl",
+    "https://github.com/coreboot/coreboot/blob/main/src/ec/clevo/it5570e/acpi/ec.asl",
+    "https://github.com/coreboot/coreboot/blob/main/src/ec/clevo/it5570e/acpi/ec_queries.asl"
+  ],
+  "namespace_checks": "Reviewed firmware EC scope has no _INI; no BKMD name found; all enabled DSDT patches remain unique"
 }

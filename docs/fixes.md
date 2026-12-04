@@ -10,15 +10,17 @@
 
 用户已确认 USB 恢复；各端口速率、内部设备和睡眠唤醒尚未完整验证。部署时完整替换 `OC/Kexts/USBPorts.kext`；回退则恢复修改前的完整 Kext。
 
-## Fn 亮度键：按本机 OEM2 事件区分方向
+## Fn 亮度键：启用固件 ACPI 亮度模式
 
-升级前使用 ApplePS2Keyboard 4.6.8，当前使用 VoodooPS2 2.3.7。亮度滑块正常，但直接加入 BrightnessKeys 仍未收到通知；加入本机 BKEY 后按键有反应，却都加亮度。实机追踪确认：减、加键都进入 `_Q12`，对应 `EC.OEM2=0x06/0x07`。不能仅按方法名判定方向。
+升级前使用 ApplePS2Keyboard 4.6.8，当前使用 VoodooPS2 2.3.7。最初滑块正常，按键通知缺失；加入 BKEY 后两键都进入 `_Q12`。此前仅根据一组 OEM2=06/07 样本硬编码方向，证据不足。用户随后复测发现加亮度无效，减亮度偶尔一次后失效，撤销“快捷键已修复”的结论。
 
-当前启用官方 BrightnessKeys 1.0.3 RELEASE（位于 Lilu 之后），配合 `SSDT-BKEY.aml` revision 4：macOS 下 `_Q12` 读取一次 OEM2，0x06 发送减亮度通知 0x87，0x07 发送加亮度通知 0x86；未知值、非 macOS 或目标节点缺失时调用原方法。保留 `_Q11` 的减亮度语义，不写 EC 寄存器、不改 PNLF。两条 DSDT 方法头重命名在 after_v2 中各唯一匹配，必须与新表成对启停。来源、事件证据及哈希见 `maintenance/brightness-keys-review.json`。
+after_v2 原 EC._REG 和唤醒路径在特定 OSYS 条件下执行 `WINF |= One`，亮度查询也按该位选择 ACPI/WMI 路径。本机 OEM2 位于 0xC9、WINF 位于 0xDA；[coreboot Clevo EC 字段说明](https://github.com/coreboot/coreboot/blob/main/src/ec/clevo/it5570e/acpi/ec_ram.asl)将同偏移分别标为旧式亮度档位和 ACPI 亮度控制位，其[初始化](https://github.com/coreboot/coreboot/blob/main/src/ec/clevo/it5570e/acpi/ec.asl)会设置后者。这是支持模式初始化修正的旁证，不证明本机当前 WINF 实测值为零。
 
-部署：同步替换 `OC/config.plist`、`OC/ACPI/SSDT-BKEY.aml` 和完整 `OC/Kexts/BrightnessKeys.kext`。从 DEBUG 测试退出时使用本仓库的正式文件，不再使用仓库外追踪表。重启后从中间亮度分别测试 Fn+F8 减、Fn+F9 加及连续调节。**静态校验已通过，2026-12-04 用户确认亮度快捷键正常。**
+当前 `SSDT-BKEY.aml` revision 5 删除 OEM2 方向映射，macOS 下在 EC._INI 中设置 WINF 最低位，保留其他位；沿用本机原有字段，不引入新寄存器地址。`_Q11/_Q12` 分别发送减/加通知 0x87/0x86，由官方 BrightnessKeys 1.0.3 RELEASE 接收。若固件后来清掉该模式位，下次查询重新设置并丢弃当次方向不明的旧模式事件，下一次按键再验证；非 macOS 调用原查询方法。此版本会写 WINF 的模式位，与旧版“完全不写 EC 字段”不同。电池 BFIX、ACPSR、ACDIAG、PNLF 和 USB 配置不变。来源、证据和 SHA-256 见 `maintenance/brightness-keys-review.json`。
 
-回退：同时禁用 SSDT-BKEY 和两条配套重命名；需要撤销 BrightnessKeys 时再禁用其 Kernel/Add 条目并移除完整 Kext。USB 修复可独立保留。历史调试包的来源和哈希记录于 `maintenance/brightness-keys-debug.json`，调试包及运行日志不纳入版本控制。
+部署：已有当前仓库配置的机器只需替换 `OC/ACPI/SSDT-BKEY.aml` 并关机再开机，无需替换电源修复配置。revision 5 已通过静态检查，2026-12-04 用户确认亮度问题彻底修复。未单独记录连续按键次数和睡眠唤醒测试结果，不将此次确认扩展为完整电源回归验证。
+
+回退本轮：从 Git 恢复上一版 SSDT-BKEY.aml，关机再开机；若 EC 保持模式位，普通热重启不能保证恢复原值。彻底撤销亮度补丁时，同时禁用 BKEY 表与两条重命名，不能只删表。恢复为默认固件模式可能需要按厂商方式执行 EC 复位，不通过任意 EC 写值回退。USB 和电源修复可独立保留。
 
 ## 内置声卡：Tahoe AppleHDA 恢复
 
