@@ -4,6 +4,18 @@
 
 记录问题证据、修复方式、验证范围和回退方法。文中路径相对于仓库根目录。插电识别修复另见[电源状态诊断](ac-power-diagnostic.md)，ACPI 修复见[配置与组件说明](configuration.md)及[固件对照](firmware-acpi-review.md)。
 
+## Fn+F1：触控板开关（2026-12-04）
+
+实机短时 DTrace 采集时，用户单独按 Fn+F1 三次，分别捕获 `_Q0A`，没有捕获到其他查询事件。基于此证据添加 `SSDT-TPAD`，以 DSDT 方法头唯一匹配将原 `_Q0A` 定义改为 `XQ0A`；macOS 下向本机 `PS2K` 发送 `0x0437`，其他系统调用原方法。没有修改 EC 寄存器或亮度补丁。尚未测试其他 Fn 键是否共用 `_Q0A`，实机回归时需检查。
+
+[VoodooPS2 2.3.7 源码](https://github.com/acidanthera/VoodooPS2/blob/2.3.7/VoodooPS2Keyboard/VoodooPS2Keyboard.cpp)将 `0x04` 前缀通知转换为扩展扫描码的按下和松开；`e037` 在 `RemapPrntScr=true` 时切换触控板。因此仅在现有完整官方包的 Keyboard/Default 配置中加入该布尔值，二进制及版本未变，部署清单已更新。此设置也使单独 PrintScreen 成为触控板开关；与 Windows/Option 修饰键组合可同时禁用键盘和触控板，测试时只按 Fn+F1，不额外按修饰键。
+
+校验：iASL 20251212 编译无错误、警告或提示；OpenCore 1.0.8 ocvalidate、35 个启用项引用、43 个 Kext 文件哈希、依赖顺序及 AML 校验和通过。部署后用户确认 Fn+F1 开关验证通过，并确认单独 PrintScreen 也会切换触控板；其他 Fn 键及睡眠唤醒后的行为仍待单独验证。
+
+部署需同步 `OC/config.plist`、`OC/ACPI/SSDT-TPAD.aml` 与完整 `OC/Kexts/VoodooPS2Controller.kext`，重启生效，无需清 NVRAM。测试连续三次 Fn+F1 能否交替禁用/启用移动、点击与滚动，再检查普通 F1、其他 Fn 键和睡眠唤醒后的行为。
+
+回退需同时恢复部署前的 config 与完整 VoodooPS2Controller 包，并删除 TPAD 表后重启；不要仅删除 AML 而保留 `_Q0A` 重命名。来源、哈希和部署备份位置见 `maintenance/touchpad-toggle.json`。
+
 ## USB：Tahoe 兼容修复
 
 实机日志确认 8086:a12f / AppleUSBXHCISPT 已匹配旧映射，但没有端口节点，随后进入 D3/Off。按 [USBMap 上游实现](https://github.com/corpnewt/USBMap/blob/master/USBMapInjectorEdit.py)，为 11 个端口补齐 `usb-port-number` 和 `usb-port-type`，保留旧字段、布局、匹配条件及供电值。来源与 SHA-256 见 `maintenance/usbports-tahoe.json`。

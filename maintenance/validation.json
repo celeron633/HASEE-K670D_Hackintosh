@@ -1,12 +1,12 @@
 {
   "opencore_validation": "No issues found (1.0.8)",
-  "enabled_references": 34,
-  "kext_files_verified": 41,
+  "enabled_references": 35,
+  "kext_files_verified": 43,
   "dependency_order": "passed",
   "usb_port_count": 11,
   "usb_model_match": "passed",
   "hardware_boot_test": "2026-12-04: user confirms sleep, graphics, sound and Fn brightness keys; SSH confirms Metal 3, audio and XCPM; Bluetooth now On after NVRAM repair, pairing and reboot persistence pending; subsequent Fn brightness regression fixed by BKEY revision 5 and confirmed by user",
-  "acpi_review": "10 enabled AML length/checksum checks passed; BKEY revision 5 compiles/disassembles without errors/warnings; firmware EC._INI absence checked; power AML/config unchanged",
+  "acpi_review": "11 enabled AML length/checksum checks passed; BKEY revision 5 compiles/disassembles without errors/warnings; firmware EC._INI absence checked; power AML/config unchanged",
   "kext_cleanup": "8 disabled top-level bundles and 10 config entries removed; enabled entries unchanged",
   "brightness_keys": "2026-12-04: user confirms BKEY revision 5 fixes brightness controls; native WINF bit0 ACPI mode replaces unsupported OEM2 fixed mapping",
   "usb_tahoe_keys": "User confirms USB restored; all-port speeds and sleep/wake not yet verified",
@@ -26,5 +26,6 @@
       "Bluetooth after sleep/wake"
     ]
   },
-  "battery_notify_fix": "2026-12-04: BFIX deployed to OPENCORE USB, hashes verified; user confirms fix; power transitions and sleep/wake pending"
+  "battery_notify_fix": "2026-12-04: BFIX deployed to OPENCORE USB, hashes verified; user confirms fix; power transitions and sleep/wake pending",
+  "touchpad_toggle": "2026-12-04: Fn+F1 observed as Q0A three times; TPAD and RemapPrntScr deployed to OPENCORE USB with backup; static checks passed; user confirms Fn+F1 and standalone PrintScreen toggle work; other Fn keys and sleep/wake pending"
 }

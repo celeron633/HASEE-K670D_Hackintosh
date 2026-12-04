@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "source": "https://github.com/acidanthera/VoodooPS2/blob/2.3.7/VoodooPS2Keyboard/VoodooPS2Keyboard.cpp",
+  "driver_version": "2.3.7 RELEASE; local Keyboard Default RemapPrntScr=true; binaries unchanged",
+  "evidence": "Three isolated Fn+F1 presses at 22:36:27/30/32 each observed as _Q0A via bounded OSString DTrace. Other Fn keys not traced.",
+  "patch": {
+    "find": "14355f51304100",
+    "replace": "14355851304100",
+    "table": "DSDT",
+    "matches_in_reviewed_firmware": 1
+  },
+  "behavior": "Darwin Q0A sends PS2K Notify 0x0437 (extended e037 make+break); other OS calls XQ0A",
+  "validation": "iASL 20251212: 0 errors/warnings/remarks; ocvalidate 1.0.8 passed; 35 enabled references; 43 kext file hashes; AML checksums and dependency order passed",
+  "hardware_validation": "2026-12-04: user confirms Fn+F1 toggle works and PrintScreen also toggles; other Fn keys and sleep/wake not separately verified",
+  "backup": "/Users/dengxh/EFI-backups/OPENCORE-before-TPAD-20261204",
+  "files": {
+    "OC/config.plist": "70517afd58326ed6e33848351124feaa79639cd0265384ea798b873705097698",
+    "OC/ACPI/SSDT-TPAD.aml": "42534dcecec4c8a9aa58322e8f7399e29b86b85584f9f8498ed2d7f3fdbb11b6",
+    "maintenance/acpi/SSDT-TPAD.dsl": "eb1944e6a28b46ca0316c703a1a908438580b31e69018aa241ea3b479bd39c02",
+    "OC/Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/Info.plist": "018b60b69cf56739fa56a22e33ca5ecd119693e263b62af168921a8b19f7a3fb"
+  },
+  "deployment": "Deployed to /Volumes/OPENCORE/EFI/OC; config, AML and Keyboard plist SHA-256 match repository; full kext compared to staging"
+}

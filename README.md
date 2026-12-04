@@ -19,6 +19,7 @@ HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，当前用于 **macOS Tahoe 2
 - 已确认：系统启动、核显加速、声音、睡眠、USB 和满电插电识别。
 - 亮度快捷键：BKEY revision 5 撤销 OEM2 固定方向映射，改为启用固件 ACPI 亮度模式；用户确认此前加亮度无效、减亮度偶发的问题已修复，见[修复记录](docs/fixes.md)。
 - 蓝牙已恢复开启；配对、重启及睡眠后的连接仍待测试。
+- Fn+F1 触控板开关：用户已确认正常，PrintScreen 也可切换；实现与回退见[修复记录](docs/fixes.md)。
 - 已修复空闲时 `kernel_task` 约 102% 的电池 ACPI 通知循环；BFIX 已部署至 OPENCORE U 盘，用户确认修复有效，电源切换与睡眠唤醒仍待验证，见[调试与回退](docs/kernel-task-debug.md)。
 - Wi-Fi 使用 itlwm + HeliPort；当前机器尚未安装 HeliPort，联网使用有线。
 - HDMI、各 USB 端口速率、录音、触控板手势及非满电充电等仍待验证。Intel 无线不保证 AirDrop 等功能。
