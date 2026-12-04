@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "release": "v0.7.0-beta.2+htchan2",
+  "build": "Tahoe",
+  "macos": "26.7.3 (25G342), Darwin 25.6.0",
+  "hardware_pci_id": "8086:24fb",
+  "hardware_path": "iwm; normal Wi-Fi only, no AWDL/AirDrop",
+  "bluetooth": "Existing IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup retained; no BTLEAdvFixup. Wi-Fi flags -itlawdloff -itlscandiag added for 5 GHz diagnosis.",
+  "source": "https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2",
+  "deployment": "/Volumes/EFI/EFI on internal disk0s1; system uses APFS",
+  "backup": "~/EFI-backups/forbiddenitlwm-20261204/EFI",
+  "local_backup": "D:/Project/.local/forbiddenitlwm/EFI-before.tar.gz",
+  "config_sha256": "5ca9b95669398366a9999e551a47dd615d29319b53cea0b35f632f20a9156b12",
+  "validation": {
+    "ocvalidate": "1.0.8: No issues found",
+    "enabled_references": 35,
+    "manifest_files_verified": 43,
+    "dependency_order": "passed",
+    "archive": "GitHub digest and SHA256SUMS matched",
+    "deployed_files": "htchan2 complete bundle matched candidate hashes; config unchanged",
+    "backup": "80 remote EFI files verified before deployment; archive downloaded locally; downloaded archive hash matches remote",
+    "git_diff_check": "passed"
+  },
+  "heliport": "Application and process already absent at cleanup; installer volume ejected; preferences retained",
+  "hardware_test": "2026-12-05: user confirms htchan2 internal boot and primary 5 GHz Wi-Fi fixed. Original release 2.4 GHz previously worked. Wi-Fi sleep/wake and long-term stability pending.",
+  "wifi_5ghz_diagnostic": {
+    "router": "WPA2-PSK, CCMP, channel 36, HE80, PMF off",
+    "client": "CoreWLAN targeted scan reports channel 52; association times out, airportd includes INVALID_AKMS; cause not yet established",
+    "password": "provided credential matches router configuration; value not recorded",
+    "actions": "Recreated only target preferred network; toggled Wi-Fi and restarted airportd; still fails. Router settings unchanged.",
+    "next": "Monitor Wi-Fi sleep/wake and stability; no further driver change required for the reported issue.",
+    "date": "2026-12-05",
+    "router_ab_test": "VHT80 tested, still failed; restored HE80, entire wireless configuration matches pre-test backup",
+    "backup": "~/EFI-backups/wifi-5ghz-20261205/config-before.plist",
+    "reboot_test": "2026-12-05: boot args confirmed; AWDLBuildCheck=off: -itlawdloff; original 5 GHz association still fails with -3912",
+    "isolation_test": "Temporary WPA2 BSS on channel 36 added with approval; client reports it on 52 and association fails. VHT80 with a fresh test SSID is not found. Nonexistent SSID returns no results. Root cause unconfirmed.",
+    "router_restored": "Removed temporary BSS, restored HE80; full /etc/config/wireless matches pre-isolation backup byte-for-byte",
+    "root_cause": "HT primary-channel validation omission confirmed by source regression and successful htchan2 hardware test. Local htchan1 boot regression separately traced to ether_ifattach missing-return UB, corrected in htchan2."
+  }
+}

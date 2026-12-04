@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-05",
+  "revision": "htchan2",
+  "status": "USER_CONFIRMED_INTERNAL_BOOT_AND_5GHZ",
+  "base_source_commit": "83ced9a9c0b16468861e4f28232c8d36c6a9978c",
+  "changes": [
+    "Backport OpenBSD HT primary-channel validation retained from htchan1",
+    "Change ether_ifattach return type from int to void; all callers ignore return value",
+    "Replace inherited -w with selective warning suppression and enforce -Werror=return-type for every translation unit"
+  ],
+  "patches": {
+    "forbiddenitlwm-0.7.0-beta.2-ether-ifattach-void.patch": "5ae0ada7c8c715f5b038c1207cb28cd1054fe3826390b0b8524c354e15f1d619",
+    "forbiddenitlwm-0.7.0-beta.2-ht-primary-channel.patch": "b4e7eae0955b59215a3c16615bf3c337de9fe6e5568041ebed7568dce8925de8"
+  },
+  "build_helper_sha256": "9ab633700312f8b1752d75bb85732fdc2db6235007020f831e24e2a59e5207a8",
+  "toolchain_record": "maintenance/forbiddenitlwm-ht-channel-fix.json",
+  "validation": {
+    "original_imports": 1127,
+    "patched_imports": 1127,
+    "added_imports": [],
+    "removed_imports": [],
+    "format": "x86_64 MH_KEXT_BUNDLE",
+    "marker": "forbidden-0.7.0-beta.2-htchan2"
+  },
+  "panic_site_validation": "configureInterface disassembly has no ud2 and has normal return path; original htchan1 panic instruction removed",
+  "static_initializers": {
+    "__mod_init_func": 72,
+    "__mod_term_func": 72
+  },
+  "missing_return_audit": "Full build completed with -Werror=return-type; no missing-return diagnostic",
+  "files": {
+    "Contents/Info.plist": "3f3aec5c34223103b8515a9035d9a785cf7aaafbb9b97b209ab35e01efba0f08",
+    "Contents/MacOS/ForbiddenItlwm": "e6767bca8c734d98aaf5fb7979b9d53708e64fa5296a2f91d2e63daa5f4ae1e6"
+  },
+  "local_candidate": "D:/Project/.local/forbiddenitlwm/ForbiddenItlwm-htchan2.kext",
+  "active_efi": "Repository and internal EFI now htchan2; rescue USB untouched",
+  "hardware_test": "2026-12-05: user confirms htchan2 fixes internal EFI boot and primary 5 GHz Wi-Fi connection after reboot. Wi-Fi sleep/wake and long-term stability pending.",
+  "deployment": {
+    "authorization": "User explicitly requested internal EFI upgrade and retained USB for rescue",
+    "target": "Internal disk0s1 /Volumes/EFI/EFI/OC/Kexts/ForbiddenItlwm.kext",
+    "backup": "~/EFI-backups/wifi-htchan2-20261205/ForbiddenItlwm.kext",
+    "config_backup": "~/EFI-backups/wifi-htchan2-20261205/config.plist",
+    "hashes": "Complete bundle matched recorded candidate hashes after deployment",
+    "config": "Unchanged"
+  }
+}

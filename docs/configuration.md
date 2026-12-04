@@ -6,7 +6,7 @@
 
 ## 驱动版本
 
-除 Intel 蓝牙采用明确支持 Tahoe 的维护分支外，使用各项目官方最新正式发布包。
+Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htchan1` 导致循环重启，已弃用。当前 htchan2 修正缺少返回值的问题，并回移 HT 主信道检查，部署内置 EFI 后用户确认启动和 5 GHz 连接修复。Intel 蓝牙采用明确支持 Tahoe 的维护分支。
 
 | 组件 | 当前版本 | 说明 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@
 | SimpleHDA | 1.0.2 | 上游正式 RELEASE；仅 Darwin 25.x 启用 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
-| itlwm | 2.3.0 | 配合 HeliPort 1.5.0，不使用 AirportItlwm |
+| ForbiddenItlwm | 0.7.0-beta.2 + htchan2（内部版本 0.7.0） | 本机编译；仅 Darwin 25.x；用户确认内置启动和 5 GHz 连接正常 |
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
@@ -39,14 +39,14 @@
 - ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动及配置条目已移除，避免两套驱动同时接管设备。
 - 移除 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
 - BIOS 负责关闭独显，移除 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
-- 保留 SecureBootModel=Disabled、原 SIP 设置及原有其余启动参数；没有添加全局测试版绕过参数。
+- 保留 SecureBootModel=Disabled、原 SIP 设置及原有其余启动参数；没有添加全局测试版绕过参数。2026-12-05 为排查 5 GHz 连接新增 `-itlawdloff -itlscandiag`，详见[安装与诊断回退](installation.md)。
 
 ## 保留的硬件调校与待实测项
 
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。用户确认核显和亮度正常，实机报告 Metal 3、2048 MB 动态显存；HDMI 仍待测试。
 - 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。实机确认 X86PlatformPlugin 已加载、machdep.xcpm.mode=1；短时采样观察到核心 C6 和动态频率，无系统温控/性能限制警告，长期温度和负载表现仍待测试。
 - **内置音频：已恢复设备识别。** Tahoe 26.7.3 原先缺少 AppleHDA，Lilu / AppleALC 已加载但音频设备为空。加入 SimpleHDA 1.0.2 RELEASE 后，实机已识别内置扬声器和麦克风，保留 layout-id=29。部署、验证范围与回退见[修复记录](fixes.md)。
-- Wi-Fi 使用 itlwm + HeliPort。安装器/恢复环境不能依赖 HeliPort，首次安装优先连接有线网络。Intel 无线不保证 AirDrop 等 Continuity 功能。
+- Wi-Fi 使用 ForbiddenItlwm，已移除 itlwm 及其加载条目，不再使用 HeliPort。实机 PCI ID 为 `8086:24fb`，上游检查归入旧版 iwm 路径，仅支持普通 Wi-Fi，AirDrop 不受支持；保留 IntelBTPatcher，不添加 BTLEAdvFixup 或 `-btleadv`。原版此前重启及 2.4 GHz 已确认；用户确认 htchan2 内置启动及主力 5 GHz 连接修复，Wi-Fi 睡眠恢复和长期稳定性待实测。
 - 蓝牙已恢复控制器初始化：USB 设备 8087:0aa7 位于 HS03，UsbConnector 与 usb-port-type 均为 255；保持 IntelBluetoothFirmware / IntelBTPatcher 2.5.3、BlueToolFixup 2.7.2，补齐 NVRAM 后状态为 On、固件 v4352 c4352。配对、重启及睡眠后的蓝牙仍待验证，修复和回退见[修复记录](fixes.md)。
 - 新 VoodooPS2 的触控板手势、点击和键盘快捷键，以及 SMCBatteryManager 的电量/充电状态需要实测。电池的原有满电开机识别问题不承诺已修复。
 - 已修复实机插电满电时误报 Battery Power 的问题：主 EFI 启用 ACPSR 及配套重命名，macOS 下绕过 _PSR 附带的旧 CPU 调节逻辑，仍读取原固件缓存，没有强制设为插电。用户确认重启后显示 AC Power、ExternalConnected=Yes；满电时不充电、电流为零。拔电、重新插电及睡眠唤醒仍待验证。ACDIAG 诊断表暂时保留，证据、部署及回退见 [电源状态诊断说明](ac-power-diagnostic.md)。
@@ -84,7 +84,7 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 - [AppleALC：Tahoe 的 AppleHDA 限制](https://github.com/acidanthera/AppleALC)
 - [Intel 蓝牙安装组合](https://openintelwireless.github.io/IntelBluetoothFirmware/FAQ.html)
 - [Intel 蓝牙 Tahoe 分支](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3)
-- [itlwm](https://github.com/OpenIntelWireless/itlwm/releases/tag/v2.3.0) / [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases/tag/v1.5.0)
+- [ForbiddenItlwm 0.7.0-beta.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
 
 ## History
 

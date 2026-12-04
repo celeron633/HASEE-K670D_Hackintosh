@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "revision": "htchan1",
+  "base_release": "v0.7.0-beta.2",
+  "source_commit": "83ced9a9c0b16468861e4f28232c8d36c6a9978c",
+  "source_archive_url": "https://api.github.com/repos/retropineaple/ForbiddenItlwm/zipball/83ced9a9c0b16468861e4f28232c8d36c6a9978c",
+  "source_archive_sha256": "c1697507dd6dcffca844743667e49156fdf3f4435c22988c4bfd4aca2cdbb415",
+  "upstream_fix": "https://github.com/openbsd/src/commit/b5c5cec872990486cdfe9f0c2dd1c2410af32136",
+  "finding": "Inherited beacon/probe-response parser ignores HT Operation primary channel, allowing off-primary reception to overwrite a correct scan node; current OpenIntelWireless source also lacks the upstream backport.",
+  "sanitized_observation": [
+    {
+      "channel": 52,
+      "ht_primary": 36,
+      "vht_center": 42,
+      "rssi": -39,
+      "security_akm": [
+        2
+      ]
+    }
+  ],
+  "patch": "maintenance/patches/forbiddenitlwm-0.7.0-beta.2-ht-primary-channel.patch",
+  "patch_sha256": "b4e7eae0955b59215a3c16615bf3c337de9fe6e5568041ebed7568dce8925de8",
+  "kernel_sdk": {
+    "repository": "https://github.com/acidanthera/MacKernelSDK",
+    "commit": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
+    "archive_sha256": "7f04f848077bc58f3deb8b7e9624be6aabab160a688162b231de21779be2fff5"
+  },
+  "toolchain": {
+    "host": "Local Windows WSL Debian x86_64",
+    "compiler": "Debian clang 19.1.7",
+    "linker": "Apple ld64 957.1 via cctools-port",
+    "cctools": {
+      "repository": "https://github.com/tpoechtrager/cctools-port",
+      "commit": "ef969083aecf77dee1814d6961a06b88af23edef",
+      "branch": "1035.1.102-ld64-957.1"
+    },
+    "cctools_archive_sha256": "e8f0c06ff50e4bef0b08adc474c312253fb7da06ccc7502e1c5526d9e40fb268",
+    "libdispatch": "swift-6.0-RELEASE; build tool dependency only",
+    "libdispatch_archive_sha256": "2228da655f8e1cfa8c081e958371777625b23344be4704d2aa7f0995265e07e6",
+    "build_helper": "maintenance/diagnostics/build-forbidden-linux.py",
+    "build_helper_sha256": "9e71f99e0e620b2d9796bdd585269b716e6c602db362eac26d1c46e65820a31c"
+  },
+  "validation": {
+    "original_imports": 1127,
+    "patched_imports": 1127,
+    "added_imports": [],
+    "removed_imports": [],
+    "format": "x86_64 MH_KEXT_BUNDLE",
+    "marker": "forbidden-0.7.0-beta.2-htchan1"
+  },
+  "regression_test": "Actual HTOP switch branch and channel guard extracted from before/after source: reproduced old 52/36 acceptance; patched mismatch rejected; five normal channels and 22 short IE cases pass; correct cached channel retained.",
+  "static_initializers": {
+    "__mod_init_func": 72,
+    "__mod_term_func": 72
+  },
+  "kext_files": {
+    "Contents/Info.plist": "3f3aec5c34223103b8515a9035d9a785cf7aaafbb9b97b209ab35e01efba0f08",
+    "Contents/MacOS/ForbiddenItlwm": "1f3d39b31fa560d80053ecc0a5163c942019cffcb8db40d720c60ee353b78722"
+  },
+  "hardware_test": "htchan1 boot loop confirmed: invalid opcode in configureInterface +0xf1 maps exactly to an unconditional ud2 generated for inherited ether_ifattach int/no-return undefined behavior. Experimental build is withdrawn. HT-channel fix not hardware-validated.",
+  "deployment": {
+    "destination": "/Volumes/EFI/EFI/OC/Kexts/ForbiddenItlwm.kext",
+    "backup": "~/EFI-backups/wifi-htchan1-20261205/ForbiddenItlwm.kext",
+    "config": "unchanged: keepsyms=1 -itlawdloff -itlscandiag",
+    "hash_verification": "complete bundle matched repository; backup matched upstream release",
+    "state": "Rolled back to official v0.7.0-beta.2 and pre-htchan1 config",
+    "failed_bundle": "~/EFI-backups/wifi-htchan1-20261205/htchan1-failed.kext"
+  },
+  "status": "FAILED_HARDWARE_TEST_ROLLED_BACK_DO_NOT_DEPLOY",
+  "rollback_validation": "Remote bundle matched official release; restored config matched backup; enabled references passed; ocvalidate 1.0.8 passed. Internal boot pending.",
+  "panic_analysis": {
+    "date": "2026-12-05",
+    "exception": "Kernel trap type 6: invalid opcode",
+    "function": "AirportItlwm::configureInterface(IONetworkInterface*) + 0xf1",
+    "instruction": "ud2 at kext-relative address 0x491b1",
+    "source": "itl80211/openbsd/sys/_if_ether.h:288; ether_ifattach declared static inline int but falls off the end without returning",
+    "mechanism": "Undefined behavior from missing return in a non-void C++ function; local LLVM 19 emits an unconditional ud2 after inlining. Trap occurs during interface attachment, before Wi-Fi scanning or the HT-channel patch executes.",
+    "verification": "Minimal compilation with same local compiler: original int/no-return produces ud2 and no ret; void-return variant produces ret with no ud2. Panic RIP exactly matches ud2 in failed artifact.",
+    "responsibility": "Experimental local rebuild was deployed without detecting this code-generation hazard; matching imports and constructor/destructor tables did not establish runtime safety.",
+    "action": "Official release remains restored; no new binary/config deployment during analysis."
+  }
+}

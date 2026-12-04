@@ -27,5 +27,7 @@
     ]
   },
   "battery_notify_fix": "2026-12-04: BFIX deployed to OPENCORE USB, hashes verified; user confirms fix; power transitions and sleep/wake pending",
-  "touchpad_toggle": "2026-12-04: Fn+F1 observed as Q0A three times; TPAD and RemapPrntScr deployed to OPENCORE USB with backup; static checks passed; user confirms Fn+F1 and standalone PrintScreen toggle work; other Fn keys and sleep/wake pending"
+  "touchpad_toggle": "2026-12-04: Fn+F1 observed as Q0A three times; TPAD and RemapPrntScr deployed to OPENCORE USB with backup; static checks passed; user confirms Fn+F1 and standalone PrintScreen toggle work; other Fn keys and sleep/wake pending",
+  "wifi_htchan1": "FAILED: user reports panic/reboot loop. Recovered through original USB and restored official release plus pre-htchan1 config to internal EFI and repository. Hashes/references/ocvalidate passed; internal boot pending. Do not deploy htchan1.",
+  "wifi_htchan2": "2026-12-05: user confirms internal EFI boot and 5 GHz Wi-Fi fixed after reboot. 35 enabled references, dependency order, 43 manifest hashes, ocvalidate 1.0.8 and deployed hashes passed. Wi-Fi sleep/wake and stability pending; rescue USB untouched."
 }

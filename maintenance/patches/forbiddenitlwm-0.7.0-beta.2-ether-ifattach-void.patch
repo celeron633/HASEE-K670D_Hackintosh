@@ -1,0 +1,9 @@
+--- a/itl80211/openbsd/sys/_if_ether.h
++++ b/itl80211/openbsd/sys/_if_ether.h
+@@ -287,5 +287,5 @@
+-static inline int
++static inline void
+ ether_ifattach(struct _ifnet *ifp, IOEthernetInterface *iface)
+ {
+     ifp->iface = iface;
+ }

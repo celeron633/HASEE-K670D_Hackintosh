@@ -114,19 +114,26 @@
       }
     },
     {
-      "repository": "https://github.com/OpenIntelWireless/itlwm",
-      "release": "v2.3.0",
-      "url": "https://github.com/OpenIntelWireless/itlwm/releases/download/v2.3.0/itlwm_v2.3.0_stable.kext.zip",
-      "archive_sha256": "31ed2e5b4bca92645bfab0a397a1f50212c72a04ea15591c061fe74233e4f82b",
+      "repository": "https://github.com/retropineaple/ForbiddenItlwm",
+      "release": "v0.7.0-beta.2+htchan2",
+      "reason": "Local htchan2 build: OpenBSD HT primary-channel backport plus ether_ifattach void return fix; all translation units use -Werror=return-type. User confirms internal boot and primary 5 GHz connection fixed on 2026-12-05.",
+      "url": "https://api.github.com/repos/retropineaple/ForbiddenItlwm/zipball/83ced9a9c0b16468861e4f28232c8d36c6a9978c",
+      "archive_sha256": "c1697507dd6dcffca844743667e49156fdf3f4435c22988c4bfd4aca2cdbb415",
       "bundles": {
-        "itlwm": {
-          "version": "2.3.0",
+        "ForbiddenItlwm": {
+          "version": "0.7.0",
           "files": {
-            "Contents/Info.plist": "f874b4091abdb54bb45e37d4822808e72dbc2438f7132effb210c2e85862339c",
-            "Contents/MacOS/itlwm": "63952b0b7373e6a7e75a9a4f8ab0789a52a48ceb99bb0c8d0f387004d487690b"
+            "Contents/Info.plist": "3f3aec5c34223103b8515a9035d9a785cf7aaafbb9b97b209ab35e01efba0f08",
+            "Contents/MacOS/ForbiddenItlwm": "e6767bca8c734d98aaf5fb7979b9d53708e64fa5296a2f91d2e63daa5f4ae1e6"
           }
         }
-      }
+      },
+      "upstream_release": {
+        "release": "v0.7.0-beta.2",
+        "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.2/ForbiddenItlwm-0.7.0-beta.2-Tahoe.zip",
+        "archive_sha256": "b6fd53570ece5fc5d0399840f771130f6b5aa581ec756fa0e9660960daafdac8"
+      },
+      "build_record": "maintenance/forbiddenitlwm-htchan2.json"
     },
     {
       "repository": "https://github.com/Mieze/RTL8111_driver_for_OS_X",

@@ -14,17 +14,17 @@ HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，当前用于 **macOS Tahoe 2
 
 ## 当前状态
 
-截至 2026-12-04：
+截至 2026-12-05：
 
 - 已确认：系统启动、核显加速、声音、睡眠、USB 和满电插电识别。
 - 亮度快捷键：BKEY revision 5 撤销 OEM2 固定方向映射，改为启用固件 ACPI 亮度模式；用户确认此前加亮度无效、减亮度偶发的问题已修复，见[修复记录](docs/fixes.md)。
 - 蓝牙已恢复开启；配对、重启及睡眠后的连接仍待测试。
 - Fn+F1 触控板开关：用户已确认正常，PrintScreen 也可切换；实现与回退见[修复记录](docs/fixes.md)。
 - 已修复空闲时 `kernel_task` 约 102% 的电池 ACPI 通知循环；BFIX 已部署至 OPENCORE U 盘，用户确认修复有效，电源切换与睡眠唤醒仍待验证，见[调试与回退](docs/kernel-task-debug.md)。
-- Wi-Fi 使用 itlwm + HeliPort；当前机器尚未安装 HeliPort，联网使用有线。
+- Wi-Fi 使用 ForbiddenItlwm 0.7.0-beta.2 + `htchan2`（Tahoe），通过系统 Wi-Fi 菜单连接，废弃 HeliPort。用户已确认内置 EFI 启动及主力 5 GHz 连接修复；原版此前 2.4 GHz 正常。`htchan2` 补回 HT 主信道校验并修正缺少返回值的问题，`htchan1` 已弃用。Wi-Fi 睡眠唤醒、长期稳定性仍待验证；救急 U 盘未改动。本机旧版 iwm 路径不支持 AirDrop。
 - HDMI、各 USB 端口速率、录音、触控板手势及非满电充电等仍待验证。Intel 无线不保证 AirDrop 等功能。
 
-本配置包含本机 ACPI、USB 映射和核显调校，未完成全部实机验证。Intel 蓝牙使用支持 Tahoe 的维护分支，原因与版本见[配置说明](docs/configuration.md)。
+本配置包含本机 ACPI、USB 映射和核显调校，未完成全部实机验证。Wi-Fi 使用本机编译的 htchan2，原因、补丁、来源哈希和回退见[诊断与回退](docs/installation.md)。Intel 蓝牙使用支持 Tahoe 的维护分支，原因与版本见[配置说明](docs/configuration.md)。
 
 ## 使用
 
@@ -32,7 +32,7 @@ HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，当前用于 **macOS Tahoe 2
 2. 将仓库中的 `BOOT/`、`OC/` 整体复制到目标分区的 `EFI/` 下，先用 U 盘测试。
 3. 确认正常后再部署到系统盘；异常时恢复之前完整的 `BOOT/`、`OC/`，避免混用版本。
 
-当前使用 OPENCORE U 盘引导，内置盘 EFI 尚未部署。详细步骤见[安装与回退](docs/installation.md)。不要将仓库中的机器标识直接用于其他机器。
+系统使用 APFS；2026-12-04 晚重新检查，OpenCore 已部署到内置盘独立 EFI 分区 `disk0s1` 的 `/Volumes/EFI/EFI`。本次替换前已备份，详细步骤见[安装与回退](docs/installation.md)。不要将仓库中的机器标识直接用于其他机器。
 
 ## 文档
 
