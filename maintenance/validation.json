@@ -1,14 +1,29 @@
 {
   "opencore_validation": "No issues found (1.0.8)",
-  "enabled_references": 32,
+  "enabled_references": 33,
   "kext_files_verified": 41,
   "dependency_order": "passed",
   "usb_port_count": 11,
   "usb_model_match": "passed",
-  "hardware_boot_test": "User booted updated EFI on 26.7.3; USB restored, Fn brightness keys still fail",
+  "hardware_boot_test": "2026-12-04: user confirms sleep, graphics, sound and Fn brightness keys; SSH confirms Metal 3, audio and XCPM; Bluetooth now On after NVRAM repair, pairing and reboot persistence pending",
   "acpi_review": "9 enabled AML tables pass lengths/checksums; ACPSR definition rename uniquely matches after_v2; plugged-in power detection confirmed on hardware",
   "kext_cleanup": "8 disabled top-level bundles and 10 config entries removed; enabled entries unchanged",
-  "brightness_keys": "BKEY revision 4 decodes runtime-confirmed OEM2 06/07 to down/up; no debug markers; final direction test pending",
+  "brightness_keys": "BKEY revision 4 decodes runtime-confirmed OEM2 06/07 to down/up; no debug markers; user confirms brightness hotkeys work on 2026-12-04",
   "usb_tahoe_keys": "User confirms USB restored; all-port speeds and sleep/wake not yet verified",
-  "ac_power_test": "User confirmed AC Power, ExternalConnected=Yes, FullyCharged=Yes, IsCharging=No, Amperage=0 after reboot; unplug/replug, non-full charging and sleep/wake pending"
+  "ac_power_test": "User confirmed AC Power, ExternalConnected=Yes, FullyCharged=Yes, IsCharging=No, Amperage=0 after reboot; unplug/replug, non-full charging and sleep/wake pending",
+  "bluetooth_nvram": {
+    "date": "2026-12-04",
+    "source": "https://github.com/acidanthera/BrcmPatchRAM#bluetoolfixupkext",
+    "external_dongle_failed_bytes": 1,
+    "internal_controller_info_bytes": 14,
+    "reason": "Tahoe runtime rejects 13-byte upstream example and explicitly requires 14 bytes",
+    "deployment": "OPENCORE USB EFI; internal EFI partition empty",
+    "config_sha256": "f5e9d4b598e8069d1648ba069853bc6be5a90a6735b8fcb24e2de2b2f5ca4de3",
+    "runtime": "On; THIRD_PARTY_DONGLE; v4352 c4352; service restart only",
+    "pending": [
+      "pairing",
+      "reboot persistence",
+      "Bluetooth after sleep/wake"
+    ]
+  }
 }
