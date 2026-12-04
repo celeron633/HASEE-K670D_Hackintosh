@@ -1,0 +1,14 @@
+{
+  "purpose": "Read-only AC._DSM boot snapshot; no _PSR replacement; production config unchanged",
+  "firmware": "after_v2, see firmware-acpi-review.md",
+  "compiler": "ACPICA iASL 20251212",
+  "runtime_test": "User confirmed AC Power, ExternalConnected=Yes, FullyCharged=Yes, IsCharging=No, Amperage=0 after reboot; unplug/replug, non-full charging and sleep/wake pending",
+  "files": {
+    "maintenance/acpi/SSDT-ACDIAG.dsl": "86223f8f4abd1da0ac2cf46a9850e067e0dafc6d89c2e9bf2326be835eab2df6",
+    "maintenance/diagnostics/SSDT-ACDIAG.aml": "a1d2dfaca048d380d93da530911c16745a70bc79575e5b9b6dd5f59772bd48b0",
+    "OC/ACPI/SSDT-ACDIAG.aml": "a1d2dfaca048d380d93da530911c16745a70bc79575e5b9b6dd5f59772bd48b0"
+  },
+  "enabled_references": 31,
+  "kext_hashes_verified": 41,
+  "deployment": "Enabled in repository OC/config.plist; plugged-in power detection confirmed on hardware"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "Plugged-in power detection confirmed; other power transitions pending",
+  "firmware_dsdt_sha256": "b01d6c895e1775a9a17f5bf8cf71856850ee7c71bc8c0f4d9ebd9eba1e0805fe",
+  "find": "1448055f50535200",
+  "replace": "1448055850535200",
+  "definition_matches": 1,
+  "enabled_references": 32,
+  "files": {
+    "maintenance/acpi/SSDT-ACPSR.dsl": "3ae015ae3a18081908ba42af95ec66f1bde1aaed092cc71d4b88f3a920b12ec9",
+    "maintenance/diagnostics/SSDT-ACPSR.aml": "1554a6372ed3af31c627b82320963fa2071a21c71175e4588b216f0109aa5d5d",
+    "OC/ACPI/SSDT-ACPSR.aml": "1554a6372ed3af31c627b82320963fa2071a21c71175e4588b216f0109aa5d5d"
+  },
+  "deployment": "Enabled in repository OC/config.plist; plugged-in power detection confirmed on hardware",
+  "runtime_test": "User confirmed AC Power, ExternalConnected=Yes, FullyCharged=Yes, IsCharging=No, Amperage=0 after reboot; unplug/replug, non-full charging and sleep/wake pending"
+}

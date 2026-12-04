@@ -3,6 +3,7 @@
 - 使用中文沟通，说明和提交信息保持简洁；提交遵循 Conventional Commits。
 - 当前目标：HASEE K670D / W650KK 系列，i5-9500、UHD 630、Intel AC 3160，macOS Tahoe 26；独显由 BIOS 关闭。
 - `BOOT/`、`OC/` 是 EFI 部署内容；EFI 二进制、Kext 和所需资源必须纳入版本控制。
+- 默认直接修改仓库中的配置、ACPI 和驱动文件，使用 Git 查看差异和回退，便于直接 scp 部署。除非用户明确要求，不生成 `dist/`、独立 EFI 副本或测试压缩包。
 - 更新优先使用上游正式发布包；使用维护分支时在 README 中说明原因，并更新 `maintenance/` 中的来源、版本和 SHA-256。
 - OpenCore 主程序、引导文件和配套驱动应使用相同版本。替换 Kext 时使用完整包，避免残留旧文件。
 - 修改驱动时同步检查 `OC/config.plist` 的启用状态、路径和依赖顺序；替代驱动不要同时启用。

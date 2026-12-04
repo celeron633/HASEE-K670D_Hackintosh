@@ -61,6 +61,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 - Wi-Fi 使用 itlwm + HeliPort。安装器/恢复环境不能依赖 HeliPort，首次安装优先连接有线网络。Intel 无线不保证 AirDrop 等 Continuity 功能。
 - 蓝牙连接能力、唤醒及 AC 3160 的兼容性仍需测试；固件异常时先完全关机再开机。旧 USB 映射内已有内部端口，但仍需核实蓝牙实际所在端口。
 - 新 VoodooPS2 的触控板手势、点击和键盘快捷键，以及 SMCBatteryManager 的电量/充电状态需要实测。电池的原有满电开机识别问题不承诺已修复。
+- 已修复实机插电满电时误报 Battery Power 的问题：主 EFI 启用 ACPSR 及配套重命名，macOS 下绕过 _PSR 附带的旧 CPU 调节逻辑，仍读取原固件缓存，没有强制设为插电。用户确认重启后显示 AC Power、ExternalConnected=Yes；满电时不充电、电流为零。拔电、重新插电及睡眠唤醒仍待验证。ACDIAG 诊断表暂时保留，证据、部署及回退见 [电源状态诊断说明](maintenance/ac-power-diagnostic.md)。
 
 ## ACPI 审核（2026-12-03）
 
