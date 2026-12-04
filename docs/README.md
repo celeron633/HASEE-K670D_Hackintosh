@@ -6,6 +6,7 @@
 | --- | --- |
 | [修复记录](fixes.md) | USB、亮度快捷键、声卡、蓝牙的修复与回退 |
 | [电源状态诊断](ac-power-diagnostic.md) | 插电识别问题、ACDIAG / ACPSR 诊断与修复 |
+| [kernel_task 调试](kernel-task-debug.md) | 电池通知循环证据、BFIX 修复与回退 |
 | [配置与组件说明](configuration.md) | 驱动版本、配置调整、ACPI 审核、历史与上游来源 |
 | [实机检查](hardware-check.md) | 2026-12-04 检查结果、限制和待验证项 |
 | [安装、验证与回退](installation.md) | EFI 部署、检查方法和恢复步骤 |

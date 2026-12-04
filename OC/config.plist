@@ -78,6 +78,14 @@
 				<key>Path</key>
 				<string>SSDT-ACPSR.aml</string>
 			</dict>
+			<dict>
+				<key>Comment</key>
+				<string>W650KK battery notification loop fix</string>
+				<key>Enabled</key>
+				<true/>
+				<key>Path</key>
+				<string>SSDT-BFIX.aml</string>
+			</dict>
 		</array>
 		<key>Delete</key>
 		<array/>
@@ -187,6 +195,45 @@
 				<key>Replace</key>
 				<data>
 				FEgFWFBTUgA=
+				</data>
+				<key>ReplaceMask</key>
+				<data>
+				</data>
+				<key>Skip</key>
+				<integer>0</integer>
+				<key>TableLength</key>
+				<integer>0</integer>
+				<key>TableSignature</key>
+				<data>
+				RFNEVA==
+				</data>
+			</dict>
+			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
+				<key>Comment</key>
+				<string>BAT0.UPBS to XPBS (after_v2 BFIX)</string>
+				<key>Count</key>
+				<integer>1</integer>
+				<key>Enabled</key>
+				<true/>
+				<key>Find</key>
+				<data>
+				FEASVVBCUwA=
+				</data>
+				<key>Limit</key>
+				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
+				<key>OemTableId</key>
+				<data>
+				</data>
+				<key>Replace</key>
+				<data>
+				FEASWFBCUwA=
 				</data>
 				<key>ReplaceMask</key>
 				<data>

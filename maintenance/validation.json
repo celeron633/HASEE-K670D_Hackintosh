@@ -1,12 +1,12 @@
 {
   "opencore_validation": "No issues found (1.0.8)",
-  "enabled_references": 33,
+  "enabled_references": 34,
   "kext_files_verified": 41,
   "dependency_order": "passed",
   "usb_port_count": 11,
   "usb_model_match": "passed",
   "hardware_boot_test": "2026-12-04: user confirms sleep, graphics, sound and Fn brightness keys; SSH confirms Metal 3, audio and XCPM; Bluetooth now On after NVRAM repair, pairing and reboot persistence pending",
-  "acpi_review": "9 enabled AML tables pass lengths/checksums; ACPSR definition rename uniquely matches after_v2; plugged-in power detection confirmed on hardware",
+  "acpi_review": "10 enabled AML tables pass lengths/checksums; BFIX UPBS definition rename uniquely matches after_v2; user confirms high CPU usage fixed",
   "kext_cleanup": "8 disabled top-level bundles and 10 config entries removed; enabled entries unchanged",
   "brightness_keys": "BKEY revision 4 decodes runtime-confirmed OEM2 06/07 to down/up; no debug markers; user confirms brightness hotkeys work on 2026-12-04",
   "usb_tahoe_keys": "User confirms USB restored; all-port speeds and sleep/wake not yet verified",
@@ -25,5 +25,6 @@
       "reboot persistence",
       "Bluetooth after sleep/wake"
     ]
-  }
+  },
+  "battery_notify_fix": "2026-12-04: BFIX deployed to OPENCORE USB, hashes verified; user confirms fix; power transitions and sleep/wake pending"
 }

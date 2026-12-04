@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "status": "Deployed to OPENCORE USB EFI; user confirmed high CPU usage fixed",
+  "firmware_dsdt_sha256": "b01d6c895e1775a9a17f5bf8cf71856850ee7c71bc8c0f4d9ebd9eba1e0805fe",
+  "compiler": "ACPICA iASL 20251212",
+  "compiler_source": "https://github.com/open-acpica/acpica/releases/download/20251212/iasl.exe",
+  "find": "1440125550425300",
+  "replace": "1440125850425300",
+  "definition_matches": 1,
+  "enabled_references": 34,
+  "files": {
+    "maintenance/acpi/SSDT-BFIX.dsl": "d888f31e1996df41a5ad53010adfde976c51ee867ff2a60834018d248f15c1b4",
+    "OC/ACPI/SSDT-BFIX.aml": "3ce363362ca98522a36ff842fb2f196c6064abf4945ae20d6bdb2fdb7530190a",
+    "maintenance/diagnostics/battery-notify.d": "a76be276dee83466d18804991f099d5517f0c62492fe32baf937e9885300cdf4"
+  },
+  "evidence": {
+    "kernel_task_cpu_percent": 102.3,
+    "methods_in_2s": {
+      "_BST": 9240,
+      "_PSR": 9240,
+      "_STA": 9240
+    },
+    "battery_notify_0x81_in_2s": 9339,
+    "sci_gpe_counter_stable": 583,
+    "temperature_celsius": [
+      60,
+      63
+    ],
+    "combined_trace_5s": {
+      "_BST": 22583,
+      "_PSR": 22583,
+      "_STA": 22583,
+      "notify_0x81": 22583
+    }
+  },
+  "limitation": "Live BFCC/BFC0 values not read; mismatch cause (stale cache versus upper bits) unconfirmed. Runtime ACPI dump not captured.",
+  "ocvalidate": "1.0.8: No issues found",
+  "aml_tables_verified": 10,
+  "compiler_sha256": "da1a0eb1cdc401608b4eb8a411a1ec853326b71992e3e652aa3af74b2d24f18f",
+  "trace_script_test": "Passed on target; exits after 5 seconds",
+  "deployment": {
+    "date": "2026-12-04",
+    "target": "/Volumes/OPENCORE/EFI/OC",
+    "backup": "/Users/dengxh/EFI-backups/OPENCORE-before-BFIX-20261204-143544",
+    "config_sha256": "a4fc40b74b5c7ca98117a8bb6726692fa2da089b0af5af55d2d23024c25d8774",
+    "previous_config_sha256": "f5e9d4b598e8069d1648ba069853bc6be5a90a6735b8fcb24e2de2b2f5ca4de3",
+    "remote_hashes_verified": true,
+    "runtime_confirmation": "User reports fixed; reboot not independently observed"
+  },
+  "runtime_result": "User confirmed fix after deployment; post-fix quantitative trace, power transitions and sleep/wake pending",
+  "current_config_sha256": "9d150cc2198baff02ac8713dee758a41ca7bb2bb5ea86418ea1cfeca993a53e8",
+  "config_note": "Repository comment updated after hardware confirmation; deployed config hash retained as deployment evidence. Functional settings unchanged."
+}
