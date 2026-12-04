@@ -205,6 +205,21 @@
           }
         }
       }
+    },
+    {
+      "repository": "https://github.com/laobamac/SimpleHDA",
+      "release": "v1.0.2",
+      "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.2/SimpleHDA-Tahoe-v1.0.2-RELEASE.zip",
+      "archive_sha256": "4e24a54ea58bc8196c517bd415b263313512832b6e28c455b97e18490a6230f0",
+      "bundles": {
+        "SimpleHDA": {
+          "version": "1.0.2",
+          "files": {
+            "Contents/Info.plist": "bae79bd8a2b91bcecd38cb3c92577a7b44a8eee2339ab56f65c52d9fd9ed9da5",
+            "Contents/MacOS/SimpleHDA": "78914c0dc1c8ad7143e35b2e9d329be35d30b24df32f69843096a8aa1eb92833"
+          }
+        }
+      }
     }
   ]
 }

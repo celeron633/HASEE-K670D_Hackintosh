@@ -29,7 +29,8 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | WhateverGreen | 1.7.1 | 保留原屏幕参数 |
 | VirtualSMC / SMCProcessor / SMCSuperIO | 1.3.8 | 同版本配套 |
 | SMCBatteryManager | 1.3.8 | 替代 ACPIBatteryManager |
-| AppleALC | 1.9.8 | Tahoe 内置声卡限制见下文 |
+| AppleALC | 1.9.8 | 配合 SimpleHDA，实机已识别内置扬声器和麦克风 |
+| SimpleHDA | 1.0.2 | 上游正式 RELEASE；仅 Darwin 25.x 启用 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
 | itlwm | 2.3.0 | 配合 HeliPort 1.5.0，不使用 AirportItlwm |
@@ -39,7 +40,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 | BrightnessKeys | 1.0.3 | 官方 RELEASE；接收 ACPI 亮度键通知，依赖 Lilu；待实测 |
 | USBPorts | 本机原始映射 | 保留 11 个端口，仅更新机型匹配 |
 
-完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 16 个顶层 Kext；回退文件从 Git 历史恢复。
+完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 17 个顶层 Kext；回退文件从 Git 历史恢复。
 
 ## 已做的配置调整
 
@@ -57,7 +58,7 @@ macOS 27 只支持 Apple 芯片，不能在本机 i5-9500 上原生安装；经�
 
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。未盲目更换 framebuffer 或连接器布局；Tahoe 下需验证内屏、加速、亮度和 HDMI。
 - 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。后续需确认 X86PlatformPlugin 挂载及 i5-9500 的频率、温度和睡眠表现。
-- **内置音频：Tahoe 已移除 AppleHDA。AppleALC 更新后仍可能没有扬声器、耳机或麦克风。** 原 layout-id=29 保留，未附带或注入来源不明的 AppleHDA，也未修改系统卷。安装后再选择恢复 AppleHDA 等方案；USB 音频可用于临时测试。
+- **内置音频：已恢复设备识别。** Tahoe 26.7.3 原先缺少 AppleHDA，Lilu / AppleALC 已加载但音频设备为空。加入 SimpleHDA 1.0.2 RELEASE 后，实机已识别内置扬声器和麦克风，保留 layout-id=29。部署、验证范围与回退见下文。
 - Wi-Fi 使用 itlwm + HeliPort。安装器/恢复环境不能依赖 HeliPort，首次安装优先连接有线网络。Intel 无线不保证 AirDrop 等 Continuity 功能。
 - 蓝牙连接能力、唤醒及 AC 3160 的兼容性仍需测试；固件异常时先完全关机再开机。旧 USB 映射内已有内部端口，但仍需核实蓝牙实际所在端口。
 - 新 VoodooPS2 的触控板手势、点击和键盘快捷键，以及 SMCBatteryManager 的电量/充电状态需要实测。电池的原有满电开机识别问题不承诺已修复。
@@ -102,6 +103,27 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 部署：同步替换 `OC/config.plist`、`OC/ACPI/SSDT-BKEY.aml` 和完整 `OC/Kexts/BrightnessKeys.kext`。从 DEBUG 测试退出时使用本仓库的正式文件，不再使用仓库外追踪表。重启后从中间亮度分别测试 Fn+F8 减、Fn+F9 加及连续调节。**静态校验已通过，最终方向修正仍待实机确认。**
 
 回退：同时禁用 SSDT-BKEY 和两条配套重命名；需要撤销 BrightnessKeys 时再禁用其 Kernel/Add 条目并移除完整 Kext。USB 修复可独立保留。历史调试包的来源和哈希记录于 `maintenance/brightness-keys-debug.json`，调试包及运行日志不纳入版本控制。
+
+## 内置声卡：Tahoe AppleHDA 恢复
+
+2026-12-04 根据实机输出加入 [SimpleHDA 1.0.2 正式版](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2)。这是独立第三方 Lilu 插件，用于补齐 Tahoe 缺少的 AppleHDA，与 AppleALC 配合使用。上游声明其 AppleHDA 600.2 载荷来自 macOS 15.8 KDK 24H23；来源声明及许可证保存在 `maintenance/licenses/SimpleHDA/`。发布包 SHA-256 已与 GitHub 资产 digest 核对，包内清单也已校验；部署文件哈希纳入 `maintenance/kext-releases.json`。
+
+- 加载顺序：Lilu → AppleALC → SimpleHDA；本机限定 Darwin 25.x（MinKernel=25.0.0，MaxKernel=25.99.99）。
+- 所需 `DisableLinkeditJettison=true` 原本已开启；保留原 layout-id=29、ACPI、启动参数及 SIP 设置。
+- 本轮仅部署 EFI 插件，不修改系统卷或重建内核集合。可选 HAL 未安装，先使用上游支持的普通 IOAudio 路径。不要叠加其他 AppleHDA 恢复方案或 VoodooHDA。
+
+部署：同步本仓库 `OC/config.plist` 和完整 `OC/Kexts/SimpleHDA.kext` 到实际引导分区 `EFI/OC/` 的对应位置，然后重启。已有 Lilu 1.7.2 / AppleALC 1.9.8 可继续使用。重启后检查：
+
+```bash
+sudo kmutil showloaded | grep -Ei 'SimpleHDA|AppleHDA|AppleALC|Lilu'
+system_profiler SPAudioDataType
+```
+
+实机验证（2026-12-04）：Lilu 1.7.2、AppleALC 1.9.8、SimpleHDA 1.0.2 均已加载；系统列出默认内置输入（Internal Microphone，双声道，48000 Hz）和默认内置输出（Internal Speakers，双声道，44100 Hz）。已确认设备枚举恢复；实际播放、录音、耳机插拔及睡眠唤醒尚未单独记录验证结果。
+
+此方案在内存恢复驱动，系统目录内仍没有 AppleHDA.kext 是正常的。若仍无设备，先确认 SimpleHDA 加载，再采集 HDEF / IOHDACodecDevice 信息核对编解码器与 layout。静态校验不能代替本机声音验证。
+
+回退：将 Kernel/Add 中 SimpleHDA 的 Enabled 设为 false 并重启，即可回到本轮修改前的音频状态；彻底撤销时再删除该条目与完整 Kext，也可从 Git 恢复修改前配置。
 
 ## 安装与回退
 
