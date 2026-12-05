@@ -78,6 +78,8 @@ sudo ditto ~/EFI-backups/wifi-htchan1-20261205/ForbiddenItlwm.kext /Volumes/EFI/
 
 ### htchan2 修复（用户确认内置启动和 5 GHz 正常）
 
+完整的本机工具链安装、固定源码重建和验证命令见 [ForbiddenItlwm 编译](forbiddenitlwm-build.md)。
+
 将 `ether_ifattach()` 返回类型改为 `void`，符合其只执行赋值且所有调用方均不使用返回值的行为，消除非 void 函数缺少 return 的未定义行为。补丁为 `maintenance/patches/forbiddenitlwm-0.7.0-beta.2-ether-ifattach-void.patch`。构建辅助脚本不再全局使用 `-w`，对全部编译单元启用 `-Werror=return-type`，并检查 void 修复已应用。
 
 htchan2 已完成本机全量编译：没有返回值错误；`configureInterface()` 反汇编不再包含 `ud2`，恢复正常返回路径；1127 个外部符号与原版一致，初始化/析构表均为 72 字节。来源和文件哈希见 `maintenance/forbiddenitlwm-htchan2.json`。这些结果只能证明已消除已知编译陷阱，不能证明可启动或 5 GHz 已修好。
