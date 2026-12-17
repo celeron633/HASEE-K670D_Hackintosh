@@ -1,8 +1,8 @@
 {
   "date": "2026-12-17",
-  "target": "macOS Sequoia 15",
-  "baseline": "master at 1c014c2 (Tahoe)",
-  "config_sha256": "6cb0b2a56ebeadef4b88718335af17e15c87a1eb1a670394424dcbd4a84f0a2f",
+  "target": "macOS Ventura 13.7.8 (22H730)",
+  "baseline": "Sequoia at f98fc7e",
+  "config_sha256": "f6ca2225099cdf04986b054cf59cbd1cf9c588081ec423bd1578c02b17bf82c3",
   "opencore_validation": "No issues found (1.0.8)",
   "enabled_references": 34,
   "enabled_entries": {
@@ -19,6 +19,6 @@
   "usb_port_count": 11,
   "usb_model_match": "passed",
   "acpi_review": "All 11 enabled AML files passed length and checksum checks.",
-  "wifi": "Single Sequoia build, see forbiddenitlwm.json",
+  "wifi": "Single Ventura build, see forbiddenitlwm.json",
   "hardware_boot_test": "Pending. No EFI deployment."
 }

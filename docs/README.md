@@ -2,7 +2,7 @@
 
 [返回项目首页](../README.md)
 
-当前分支使用 Sequoia 专用 EFI。下列实机、故障和编译记录均来自 Tahoe，Sequoia 实测待完成。
+当前分支使用 Ventura 专用 EFI。下列实机、故障和编译记录均来自 Tahoe，Ventura 实测待完成。
 
 | 文档 | 内容 |
 | --- | --- |

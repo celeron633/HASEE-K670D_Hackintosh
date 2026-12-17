@@ -2,7 +2,7 @@
 
 [返回文档目录](README.md) · [实机诊断与回退](installation.md)
 
-> 这是 Tahoe 的历史构建记录。Sequoia 分支直接使用上游 beta.4 发布包。
+> 这是 Tahoe 的历史构建记录。Ventura 分支直接使用上游 beta.4 实验版。
 
 Tahoe 的 htchan2 在 **Windows 本机的 WSL Debian x86_64** 中交叉编译，目标为 macOS Tahoe 的 x86_64 Kext。目标 Mac 只接收完整驱动，不需要访问 GitHub，也未安装 Xcode。用户已确认这次产物能从内置 EFI 启动并连接主力 5 GHz 网络；睡眠唤醒和长期稳定性未完整验证。
 

@@ -1,5 +1,5 @@
 {
-  "target": "macOS Sequoia 15 (Darwin 24), hardware tests pending",
+  "target": "macOS Ventura 13.7.8 (22H730, Darwin 22), hardware tests pending",
   "packages": [
     {
       "repository": "https://github.com/acidanthera/Lilu",
@@ -116,15 +116,15 @@
     {
       "repository": "https://github.com/retropineaple/ForbiddenItlwm",
       "release": "v0.7.0-beta.4",
-      "reason": "Upstream Sequoia pre-release includes both fixes from PR #141 for the AC 3160. No local patches.",
-      "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Sequoia.zip",
-      "archive_sha256": "57d4129a503a713e7fd58974c914bb4e966a84302a234cacbc853611b338111a",
+      "reason": "Experimental Ventura build for 22H730 includes the AC 3160 fixes from PR #141. No local patches.",
+      "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Ventura.zip",
+      "archive_sha256": "1ba066c179faef8cbd8d8eb895bcb0784475bc820e465835641ec6fab990ae70",
       "bundles": {
         "ForbiddenItlwm": {
           "version": "0.7.0",
           "files": {
             "Contents/Info.plist": "d77cd3f485bc233cb83d2653aa79a58f41a5228f8b4e0549e64adb2a1f8448d8",
-            "Contents/MacOS/ForbiddenItlwm": "6b7137d4bf09496cf0e86b055eac56ab39d9906ee384a9b131a54eeff5c00cc9"
+            "Contents/MacOS/ForbiddenItlwm": "566903719ba1c39e4ff18eaf66f050260738b125ea2e4da4a49d6dbfbbb2f911"
           }
         }
       }
@@ -172,7 +172,7 @@
     {
       "repository": "https://github.com/lshbluesky/IntelBluetoothFirmware",
       "release": "v2.5.3",
-      "reason": "Retain the firmware and patcher pair that initialized the built-in controller on this machine. Sequoia pairing and wake tests pending.",
+      "reason": "Wi-Fi only, no BTLEAdvFixup. Retain the firmware and patcher pair that initialized this controller on Tahoe. Ventura pairing and wake tests pending.",
       "url": "https://github.com/lshbluesky/IntelBluetoothFirmware/releases/download/v2.5.3/IntelBluetooth-2.5.3-RELEASE.zip",
       "archive_sha256": "8ae1cad6edf39f524bf5a106b88a2ddfd27744c12612f631b451d4017ff8b70b",
       "bundles": {

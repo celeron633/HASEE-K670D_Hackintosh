@@ -1,18 +1,18 @@
 {
   "date": "2026-12-17",
   "release": "v0.7.0-beta.4",
-  "build": "Sequoia",
-  "source": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Sequoia.zip",
-  "archive_sha256": "57d4129a503a713e7fd58974c914bb4e966a84302a234cacbc853611b338111a",
+  "build": "Ventura",
+  "source": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Ventura.zip",
+  "archive_sha256": "1ba066c179faef8cbd8d8eb895bcb0784475bc820e465835641ec6fab990ae70",
   "archive_verification": "GitHub asset digest and SHA256SUMS.txt matched. Installed bundle matches the archive byte for byte.",
   "hardware_pci_id": "8086:24fb",
   "hardware_path": "iwm, Wi-Fi only",
   "kernel_range": [
-    "24.2.0",
-    "24.99.99"
+    "22.0.0",
+    "22.99.99"
   ],
   "boot_args": "keepsyms=1 -itlawdloff",
-  "config_sha256": "6cb0b2a56ebeadef4b88718335af17e15c87a1eb1a670394424dcbd4a84f0a2f",
+  "config_sha256": "f6ca2225099cdf04986b054cf59cbd1cf9c588081ec423bd1578c02b17bf82c3",
   "upstream_fix": "https://github.com/retropineaple/ForbiddenItlwm/pull/141",
   "local_patches": [],
   "source_checks": {
@@ -22,5 +22,7 @@
     "ether_ifattach": "void",
     "ht_primary_channel": "PASS: test-ht-primary-channel.py harness compiled with MSVC. Original 36/52 mismatch reproduced, new source rejects it. 5 valid channels and 22 short elements passed."
   },
-  "hardware_test": "Pending on Sequoia. Previous htchan2 results apply to Tahoe only."
+  "hardware_test": "Pending on this AC 3160. Upstream tested the experimental Ventura build on 13.7.8 (22H730) with different hardware.",
+  "build_marker": "forbidden-0.7.0-beta.4-ventura",
+  "upstream_notes": "https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/VENTURA.md"
 }

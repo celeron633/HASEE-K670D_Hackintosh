@@ -2,11 +2,11 @@
 
 [返回文档目录](README.md)
 
-本分支只维护 macOS Sequoia 15。下表为当前部署内容，文中的[实机检查](hardware-check.md)及修复历史均来自 Tahoe 26。
+本分支只维护 macOS Ventura 13.7.8（22H730）。下表为当前部署内容，文中的[实机检查](hardware-check.md)及修复历史均来自 Tahoe 26。
 
 ## 驱动版本
 
-本分支采用上游 Sequoia 预发布包，已包含 [PR #141](https://github.com/retropineaple/ForbiddenItlwm/pull/141) 的两项修复。无需运行旧版 Tahoe 构建脚本。EFI 只包含一套 Wi-Fi 驱动，内核范围用于防止误载。
+本分支采用上游 [Ventura 实验版](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/VENTURA.md)，已包含 [PR #141](https://github.com/retropineaple/ForbiddenItlwm/pull/141) 的两项修复。无需运行旧版 Tahoe 构建脚本。EFI 只包含一套 Wi-Fi 驱动，内核范围用于防止误载。
 
 | 组件 | 当前版本 | 说明 |
 | --- | --- | --- |
@@ -19,7 +19,7 @@
 | AppleALC | 1.9.8 | 配合系统 AppleHDA，layout-id=29 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
-| ForbiddenItlwm | 0.7.0-beta.4 Sequoia（内部版本 0.7.0） | 上游预发布包，Darwin 24.2.0 至 24.99.99 |
+| ForbiddenItlwm | 0.7.0-beta.4 Ventura（内部版本 0.7.0） | 实验版，Darwin 22.0.0 至 22.99.99，仅 22H730 有上游测试记录 |
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | 沿用本机已初始化过控制器的 lshbluesky 维护版 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
@@ -38,11 +38,11 @@
 - ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动及配置条目已移除，避免两套驱动同时接管设备。
 - 移除 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
 - BIOS 负责关闭独显，移除 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
-- 保留 SecureBootModel=Disabled 和原 SIP 设置。启动参数为 `keepsyms=1 -itlawdloff`，移除只用于扫描诊断的 `-itlscandiag`。仅启用普通 Wi-Fi，保留 IntelBTPatcher，不安装 BTLEAdvFixup。ForbiddenItlwm 排在蓝牙组件之后。
+- 保留 SecureBootModel=Disabled 和原 SIP 设置。启动参数为 `keepsyms=1 -itlawdloff`，移除只用于扫描诊断的 `-itlscandiag`。本机仅启用普通 Wi-Fi，按[上游安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)保留 IntelBTPatcher。不要同时加载 BTLEAdvFixup，两者会冲突。ForbiddenItlwm 排在蓝牙组件之后。
 
 ## 保留的硬件调校与 Tahoe 实测历史
 
-以下仅记录原配置在 Tahoe 上的表现。Sequoia 仍需逐项验证，尤其是内置音频、5 GHz 和睡眠恢复。
+以下仅记录原配置在 Tahoe 上的表现。Ventura 仍需逐项验证，尤其是内置音频、5 GHz 和睡眠恢复。
 
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。用户确认核显和亮度正常，实机报告 Metal 3、2048 MB 动态显存；HDMI 仍待测试。
 - 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。实机确认 X86PlatformPlugin 已加载、machdep.xcpm.mode=1；短时采样观察到核心 C6 和动态频率，无系统温控/性能限制警告，长期温度和负载表现仍待测试。
@@ -85,7 +85,7 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 - [AppleALC：Tahoe 的 AppleHDA 限制](https://github.com/acidanthera/AppleALC)
 - [Intel 蓝牙安装组合](https://openintelwireless.github.io/IntelBluetoothFirmware/FAQ.html)
 - [Intel 蓝牙 Tahoe 分支](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3)
-- [ForbiddenItlwm 0.7.0-beta.4 Sequoia](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) / [上游安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)
+- [ForbiddenItlwm 0.7.0-beta.4 Ventura](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) / [上游安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)
 - [Tahoe 历史版本 0.7.0-beta.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
 
 ## History

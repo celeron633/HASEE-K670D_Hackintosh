@@ -697,15 +697,15 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-beta.4 Sequoia</string>
+				<string>ForbiddenItlwm 0.7.0-beta.4 Ventura</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/ForbiddenItlwm</string>
 				<key>MaxKernel</key>
-				<string>24.99.99</string>
+				<string>22.99.99</string>
 				<key>MinKernel</key>
-				<string>24.2.0</string>
+				<string>22.0.0</string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>

@@ -2,14 +2,24 @@
 
 [返回文档目录](README.md)
 
-## Sequoia 安装与回退
+## Ventura 安装与回退
 
 1. 备份数据和原 EFI，保留可启动的 Tahoe 救急 U 盘。按 [BIOS 清单](bios-settings.md)确认独显关闭等本机设置。
-2. 另备 Sequoia 安装 U 盘，建议选 15.8.x。将本分支的 `BOOT/` 和 `OC/` 整体复制为 `EFI/BOOT` 和 `EFI/OC`，不要合并旧目录。准备有线网络。
+2. 另备 Ventura 安装 U 盘，建议选 13.7.8（22H730）。将本分支的 `BOOT/` 和 `OC/` 整体复制为 `EFI/BOOT` 和 `EFI/OC`，不要合并旧目录。准备有线网络。
 3. 从测试 U 盘启动，选择新建的 APFS 宗卷或另一块盘安装，保留原系统。安装过程中继续从测试 EFI 引导，按安装阶段选择对应的安装或系统启动项。
-4. 核对 `sw_vers -productVersion` 和 `uname -r`。在 Darwin 24.2.0 至 24.99.99 上使用系统 Wi-Fi 菜单测试 2.4/5 GHz、重启自动连接和睡眠唤醒。无需 HeliPort。可用 `kmutil showloaded | grep -Ei 'ForbiddenItlwm|AppleALC|AppleHDA|IntelBluetoothFirmware|IntelBTPatcher|BlueToolFixup'` 核对驱动。
+4. 用 `sw_vers -productVersion` 和 `sw_vers -buildVersion` 核对 13.7.8 和 22H730。使用系统 Wi-Fi 菜单测试 2.4/5 GHz、重启自动连接和睡眠唤醒。无需 HeliPort。可用 `kmutil showloaded | grep -Ei 'ForbiddenItlwm|AppleALC|AppleHDA|IntelBluetoothFirmware|IntelBTPatcher|BlueToolFixup'` 核对驱动。
 5. 验证核显加速、亮度键、扬声器、麦克风、蓝牙配对、USB、触控板开关、电池状态、插拔电源与睡眠恢复。确认稳定后再考虑替换内置 EFI。
 6. 若失败，先用原 EFI 引导保留的 Tahoe。若内置 EFI 已替换，使用救急 U 盘启动，核对目标分区后恢复原备份或 `master` 的整套 `BOOT/` 和 `OC/`。勿将 Tahoe 的单个 Kext 混入本分支。
+
+## Ventura 无线检查
+
+本分支仅携带一套实验版 ForbiddenItlwm，配置允许 Darwin 22.x 加载。上游仅测试过 22H730。安装后可检查驱动标识和 AWDL 状态。
+
+```sh
+ioreg -l -w0 | grep -E '"ItlwmAWDL(InterfaceBuild|BuildCheck)"'
+```
+
+若显示构建标识，应为 `forbidden-0.7.0-beta.4-ventura`。本机通过 `-itlawdloff` 关闭 AWDL，出现 `off: -itlawdloff` 属于预期。若无线驱动影响启动，在测试 U 盘的 `Kernel → Add` 中仅停用 `ForbiddenItlwm.kext`，使用 RTL8111 有线网卡继续排查。其他系统分支的同名驱动不可混用。
 
 ## 验证
 
@@ -17,7 +27,7 @@
 
 ## Tahoe 历史记录（2026-12-04 起）
 
-> 以下命令和备份仅适用于当时的 Tahoe 环境。Sequoia 使用上方步骤。
+> 以下命令和备份仅适用于当时的 Tahoe 环境。Ventura 使用上方步骤。
 
 - 使用上游 `v0.7.0-beta.2` 的 Tahoe 包，下载在本机 `D:\Project\.local\forbiddenitlwm`，并核对 GitHub asset digest 与上游 SHA256SUMS；目标机无需访问 GitHub。
 - 仓库和内置 EFI 将 itlwm 完整替换为 ForbiddenItlwm，仅 Darwin 25.x 启用。现有蓝牙组合保持原样；本机 iwm 硬件不支持 AirDrop，不安装 BTLEAdvFixup。首次切换保留原 boot-args，后续诊断参数见下文。
