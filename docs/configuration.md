@@ -2,11 +2,11 @@
 
 [返回文档目录](README.md)
 
-本文中的 `OC/`、`BOOT/`、`maintenance/` 路径均相对于仓库根目录。审核与历史段落保留当时的验证范围，当前结果见[实机检查](hardware-check.md)。
+本分支只维护 macOS Sequoia 15。下表为当前部署内容，文中的[实机检查](hardware-check.md)及修复历史均来自 Tahoe 26。
 
 ## 驱动版本
 
-Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htchan1` 导致循环重启，已弃用。当前 htchan2 修正缺少返回值的问题，并回移 HT 主信道检查，部署内置 EFI 后用户确认启动和 5 GHz 连接修复。Intel 蓝牙采用明确支持 Tahoe 的维护分支。
+本分支采用上游 Sequoia 预发布包，已包含 [PR #141](https://github.com/retropineaple/ForbiddenItlwm/pull/141) 的两项修复。无需运行旧版 Tahoe 构建脚本。EFI 只包含一套 Wi-Fi 驱动，内核范围用于防止误载。
 
 | 组件 | 当前版本 | 说明 |
 | --- | --- | --- |
@@ -16,32 +16,33 @@ Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htc
 | WhateverGreen | 1.7.1 | 保留原屏幕参数 |
 | VirtualSMC / SMCProcessor / SMCSuperIO | 1.3.8 | 同版本配套 |
 | SMCBatteryManager | 1.3.8 | 替代 ACPIBatteryManager |
-| AppleALC | 1.9.8 | 配合 SimpleHDA，实机已识别内置扬声器和麦克风 |
-| SimpleHDA | 1.0.2 | 上游正式 RELEASE；仅 Darwin 25.x 启用 |
+| AppleALC | 1.9.8 | 配合系统 AppleHDA，layout-id=29 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
-| ForbiddenItlwm | 0.7.0-beta.2 + htchan2（内部版本 0.7.0） | 本机编译；仅 Darwin 25.x；用户确认内置启动和 5 GHz 连接正常 |
-| IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
+| ForbiddenItlwm | 0.7.0-beta.4 Sequoia（内部版本 0.7.0） | 上游预发布包，Darwin 24.2.0 至 24.99.99 |
+| IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | 沿用本机已初始化过控制器的 lshbluesky 维护版 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
-| BrightnessKeys | 1.0.3 | 官方 RELEASE；依赖 Lilu；配合 BKEY revision 5，用户确认 Fn 亮度问题已修复 |
-| USBPorts | 本机原始映射 | 保留 11 个端口，仅更新机型匹配 |
+| BrightnessKeys | 1.0.3 | 官方 RELEASE；依赖 Lilu；配合 BKEY revision 5，Tahoe 上已验证 Fn 亮度键 |
+| USBPorts | 本机原始映射 | 11 个端口，同时保留原始键和兼容键 |
 
-完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。已移除 8 个停用的旧 Kext 及其配置条目，当前保留 17 个顶层 Kext；回退文件从 Git 历史恢复。
+完整下载 URL、发布包 SHA-256 和 Kext 文件哈希见 `maintenance/kext-releases.json`。本分支包含 16 个顶层 Kext 和 4 个 VoodooPS2 插件。USBPorts 哈希沿用 `maintenance/usbports-tahoe.json`。
 
 ## 已做的配置调整
 
 - 按 OC 1.0.8 的 Sample.plist 迁移字段，增加 ResetNvramEntry，保留旧 NVRAM 的 1x 显示缩放。
-- SMBIOS 从 MacBookPro15,2 调整为 Tahoe 支持的 Coffee Lake 机型 MacBookPro16,1，生成新的序列号、MLB 和 UUID，保留原 ROM。不要将本机标识复制给其他机器。
+- 沿用 MacBookPro16,1 和原有机器标识。不要将本机标识复制给其他机器。
 - USBPorts 的 model 和 personality 名同步改为 MacBookPro16,1，端口布局及内部设备标识不变；关闭 XhciPortLimit。
 - 设置 DisableIoMapper=true，避免初次安装时 Intel 无线等驱动受到 VT-d / AppleVTD 映射影响。
 - 移除 AirportBrcmFixup、BrcmBluetoothInjector、BrcmFirmwareData、BrcmPatchRAM3，换成 IntelBluetoothFirmware + IntelBTPatcher + BlueToolFixup；不加载 IntelBluetoothInjector。BlueToolFixup 虽来自 BrcmPatchRAM 项目，但也是当前 Intel 蓝牙组合的一部分。
 - ACPIBatteryManager 改为 SMCBatteryManager；ApplePS2SmartTouchPad 改为 VoodooPS2，旧驱动及配置条目已移除，避免两套驱动同时接管设备。
 - 移除 CPUFriend 和原 CPUFriendDataProvider。旧调校来自 i3-9100 / MacBookPro15,2，不直接用于新的 CPU 与 SMBIOS。
 - BIOS 负责关闭独显，移除 SSDT-DDGPU_V2，去掉核显下的 disable-external-gpu 注入。
-- 保留 SecureBootModel=Disabled、原 SIP 设置及原有其余启动参数；没有添加全局测试版绕过参数。2026-12-05 为排查 5 GHz 连接新增 `-itlawdloff -itlscandiag`，详见[安装与诊断回退](installation.md)。
+- 保留 SecureBootModel=Disabled 和原 SIP 设置。启动参数为 `keepsyms=1 -itlawdloff`，移除只用于扫描诊断的 `-itlscandiag`。仅启用普通 Wi-Fi，保留 IntelBTPatcher，不安装 BTLEAdvFixup。ForbiddenItlwm 排在蓝牙组件之后。
 
-## 保留的硬件调校与待实测项
+## 保留的硬件调校与 Tahoe 实测历史
+
+以下仅记录原配置在 Tahoe 上的表现。Sequoia 仍需逐项验证，尤其是内置音频、5 GHz 和睡眠恢复。
 
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。用户确认核显和亮度正常，实机报告 Metal 3、2048 MB 动态显存；HDMI 仍待测试。
 - 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。实机确认 X86PlatformPlugin 已加载、machdep.xcpm.mode=1；短时采样观察到核心 C6 和动态频率，无系统温控/性能限制警告，长期温度和负载表现仍待测试。
@@ -84,7 +85,8 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 - [AppleALC：Tahoe 的 AppleHDA 限制](https://github.com/acidanthera/AppleALC)
 - [Intel 蓝牙安装组合](https://openintelwireless.github.io/IntelBluetoothFirmware/FAQ.html)
 - [Intel 蓝牙 Tahoe 分支](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3)
-- [ForbiddenItlwm 0.7.0-beta.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
+- [ForbiddenItlwm 0.7.0-beta.4 Sequoia](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) / [上游安装说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)
+- [Tahoe 历史版本 0.7.0-beta.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
 
 ## History
 

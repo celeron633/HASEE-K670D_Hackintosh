@@ -2,7 +2,7 @@
 
 [返回文档目录](README.md)
 
-记录问题证据、修复方式、验证范围和回退方法。文中路径相对于仓库根目录。插电识别修复另见[电源状态诊断](ac-power-diagnostic.md)，ACPI 修复见[配置与组件说明](configuration.md)及[固件对照](firmware-acpi-review.md)。
+本文记录 Tahoe 的问题证据、修复方式、验证范围和回退方法。文中路径相对于仓库根目录。插电识别修复另见[电源状态诊断](ac-power-diagnostic.md)，ACPI 修复见[配置与组件说明](configuration.md)及[固件对照](firmware-acpi-review.md)。
 
 ## Fn+F1：触控板开关（2026-12-04）
 
@@ -36,7 +36,7 @@ after_v2 原 EC._REG 和唤醒路径在特定 OSYS 条件下执行 `WINF |= One`
 
 ## 内置声卡：Tahoe AppleHDA 恢复
 
-2026-12-04 根据实机输出加入 [SimpleHDA 1.0.2 正式版](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2)。这是独立第三方 Lilu 插件，用于补齐 Tahoe 缺少的 AppleHDA，与 AppleALC 配合使用。上游声明其 AppleHDA 600.2 载荷来自 macOS 15.8 KDK 24H23；来源声明及许可证保存在 `maintenance/licenses/SimpleHDA/`。发布包 SHA-256 已与 GitHub 资产 digest 核对，包内清单也已校验；部署文件哈希纳入 `maintenance/kext-releases.json`。
+2026-12-04 根据实机输出加入 [SimpleHDA 1.0.2 正式版](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.2)。这是独立第三方 Lilu 插件，用于补齐 Tahoe 缺少的 AppleHDA，与 AppleALC 配合使用。上游声明其 AppleHDA 600.2 载荷来自 macOS 15.8 KDK 24H23；来源声明及许可证保存在 `maintenance/licenses/SimpleHDA/`。发布包 SHA-256 已与 GitHub 资产 digest 核对，包内清单也已校验；部署文件哈希记录在 `master` 分支的 `maintenance/kext-releases.json`。
 
 - 加载顺序：Lilu → AppleALC → SimpleHDA；本机限定 Darwin 25.x（MinKernel=25.0.0，MaxKernel=25.99.99）。
 - 所需 `DisableLinkeditJettison=true` 原本已开启；保留原 layout-id=29、ACPI、启动参数及 SIP 设置。

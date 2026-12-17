@@ -2,28 +2,22 @@
 
 [返回文档目录](README.md)
 
-本文中的文件路径和命令以仓库根目录为基准。2026-12-04 晚重新检查：系统使用 APFS，OpenCore 已位于内置盘独立 EFI 分区 `disk0s1` 的 `/Volumes/EFI/EFI`；Preboot 未发现 OpenCore 配置。后续部署前仍应重新确认挂载位置。
+## Sequoia 安装与回退
 
-## 安装与回退
-
-1. 按 [本机 BIOS 设置清单](bios-settings.md) 核对独显关闭、CFG Lock 关闭、固件 Secure Boot 关闭、UEFI/CSM 和 AHCI 等项目；文档包含 after_v2 菜单定位、当前 EFI 的依赖及回退步骤，不确定项保留现状。
-2. 准备 Tahoe 26 安装 U 盘，将本项目 BOOT 和 OC 整体复制为 U 盘上的 `EFI/BOOT` 和 `EFI/OC`。不要只替换 OpenCore.efi。
-3. 首次启动优先连接网线，准备 USB 键盘/鼠标作为输入备用。先测试 U 盘引导，确认正常后再备份并替换系统盘 EFI。
-4. 安装进入系统后使用系统 Wi-Fi 菜单；当前加载 ForbiddenItlwm Tahoe，不再安装 HeliPort。
-5. 若内置输入或电池驱动需要回退，先从 Git 提交 `2048757` 恢复对应旧 Kext 和配置条目，再禁用替代驱动、启用旧驱动。输入设备需同时处理主 Kext 及插件；电池的两套驱动也不要同时加载。
-
-完整回退应恢复整套 BOOT、OC，避免版本混用。项目同级已有两个备份：
-
-- `HASEE-K670D_Hackintosh-before-OC-1.0.8.zip`：最初的 OC 0.7.5 项目。
-- `HASEE-K670D-before-Tahoe-kext-upgrade.zip`：已升级 OC 1.0.8，但尚未更换 Kext / SMBIOS 的状态。
-
-仓库改动使用 Git 回退；部署到实机前另行备份目标机当前 EFI。本轮 ACPI 清理前版本为 `0aeb982`。之前生成的测试 ZIP 不会自动跟随仓库更新，测试本轮配置请从当前仓库复制 BOOT、OC。
+1. 备份数据和原 EFI，保留可启动的 Tahoe 救急 U 盘。按 [BIOS 清单](bios-settings.md)确认独显关闭等本机设置。
+2. 另备 Sequoia 安装 U 盘，建议选 15.8.x。将本分支的 `BOOT/` 和 `OC/` 整体复制为 `EFI/BOOT` 和 `EFI/OC`，不要合并旧目录。准备有线网络。
+3. 从测试 U 盘启动，选择新建的 APFS 宗卷或另一块盘安装，保留原系统。安装过程中继续从测试 EFI 引导，按安装阶段选择对应的安装或系统启动项。
+4. 核对 `sw_vers -productVersion` 和 `uname -r`。在 Darwin 24.2.0 至 24.99.99 上使用系统 Wi-Fi 菜单测试 2.4/5 GHz、重启自动连接和睡眠唤醒。无需 HeliPort。可用 `kmutil showloaded | grep -Ei 'ForbiddenItlwm|AppleALC|AppleHDA|IntelBluetoothFirmware|IntelBTPatcher|BlueToolFixup'` 核对驱动。
+5. 验证核显加速、亮度键、扬声器、麦克风、蓝牙配对、USB、触控板开关、电池状态、插拔电源与睡眠恢复。确认稳定后再考虑替换内置 EFI。
+6. 若失败，先用原 EFI 引导保留的 Tahoe。若内置 EFI 已替换，使用救急 U 盘启动，核对目标分区后恢复原备份或 `master` 的整套 `BOOT/` 和 `OC/`。勿将 Tahoe 的单个 Kext 混入本分支。
 
 ## 验证
 
 使用官方 OC 1.0.8 `Utilities/ocvalidate/ocvalidate.exe OC/config.plist` 检查配置；另外检查启用项文件引用、Kext 依赖顺序、发布包哈希和 USB 映射。静态校验无法代替目标机器的启动测试。
 
-## Wi-Fi 切换与回退（2026-12-04）
+## Tahoe 历史记录（2026-12-04 起）
+
+> 以下命令和备份仅适用于当时的 Tahoe 环境。Sequoia 使用上方步骤。
 
 - 使用上游 `v0.7.0-beta.2` 的 Tahoe 包，下载在本机 `D:\Project\.local\forbiddenitlwm`，并核对 GitHub asset digest 与上游 SHA256SUMS；目标机无需访问 GitHub。
 - 仓库和内置 EFI 将 itlwm 完整替换为 ForbiddenItlwm，仅 Darwin 25.x 启用。现有蓝牙组合保持原样；本机 iwm 硬件不支持 AirDrop，不安装 BTLEAdvFixup。首次切换保留原 boot-args，后续诊断参数见下文。

@@ -1,6 +1,6 @@
 # HASEE K670D Hackintosh
 
-HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，当前用于 **macOS Tahoe 26.7.3 / OpenCore 1.0.8 RELEASE**。
+HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，本分支仅用于 **macOS Sequoia 15 / OpenCore 1.0.8 RELEASE**。Tahoe 26 由 `master` 独立维护。
 
 ## 硬件
 
@@ -12,32 +12,21 @@ HASEE K670D / Clevo W650KK 系列的 OpenCore EFI，当前用于 **macOS Tahoe 2
 | 有线网卡 | Realtek RTL8111 |
 | 内存 / 硬盘 | 16 GB DDR4 / WDC PC SN730 512 GB NVMe |
 
-## 当前状态
+> **实机状态**　Sequoia 尚未上机。建议使用 15.8.x 安装器，先从测试 U 盘引导，保留现有内置 EFI 和救急 U 盘。
 
-截至 2026-12-05：
+## Sequoia 配置
 
-- 已确认：系统启动、核显加速、声音、睡眠、USB 和满电插电识别。
-- 亮度快捷键：BKEY revision 5 撤销 OEM2 固定方向映射，改为启用固件 ACPI 亮度模式；用户确认此前加亮度无效、减亮度偶发的问题已修复，见[修复记录](docs/fixes.md)。
-- 蓝牙已恢复开启；配对、重启及睡眠后的连接仍待测试。
-- Fn+F1 触控板开关：用户已确认正常，PrintScreen 也可切换；实现与回退见[修复记录](docs/fixes.md)。
-- 已修复空闲时 `kernel_task` 约 102% 的电池 ACPI 通知循环；BFIX 已部署至 OPENCORE U 盘，用户确认修复有效，电源切换与睡眠唤醒仍待验证，见[调试与回退](docs/kernel-task-debug.md)。
-- Wi-Fi 使用 ForbiddenItlwm 0.7.0-beta.2 + `htchan2`（Tahoe），通过系统 Wi-Fi 菜单连接，废弃 HeliPort。用户已确认内置 EFI 启动及主力 5 GHz 连接修复；原版此前 2.4 GHz 正常。`htchan2` 补回 HT 主信道校验并修正缺少返回值的问题，`htchan1` 已弃用。Wi-Fi 睡眠唤醒、长期稳定性仍待验证；救急 U 盘未改动。本机旧版 iwm 路径不支持 AirDrop。
-- HDMI、各 USB 端口速率、录音、触控板手势及非满电充电等仍待验证。Intel 无线不保证 AirDrop 等功能。
+- **Wi-Fi** 使用上游 [ForbiddenItlwm 0.7.0-beta.4](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) 的 Sequoia 预发布包。该版本已包含本机 AC 3160 所需的 [5 GHz 主信道与初始化修复](https://github.com/retropineaple/ForbiddenItlwm/pull/141)，无需本地编译。按[上游说明](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)仅在 Darwin 24.2.0 至 24.99.99 加载，15.0 和 15.1 请使用有线网络。通过系统 Wi-Fi 菜单连接，旧版 iwm 硬件不支持 AirDrop。
+- **声音** 使用系统 AppleHDA 与 AppleALC 1.9.8，保留 `layout-id=29`。已移除 Tahoe 专用的 SimpleHDA。
+- **蓝牙** 沿用 [lshbluesky 维护的 2.5.3](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3) 和 BlueToolFixup 2.7.2。这一组合曾在本机初始化控制器，保留它便于单独验证换系统后的表现。配对、重启与睡眠恢复待测。
+- **本机调校** 保留 MacBookPro16,1、UHD 630 注入与 EDID、11 个 USB 端口、CPU 电源管理、电池通知修复、亮度键与触控板开关。此前的[实机记录](docs/hardware-check.md)来自 Tahoe。
 
-本配置包含本机 ACPI、USB 映射和核显调校，未完成全部实机验证。Wi-Fi 使用本机编译的 htchan2，原因、补丁、来源哈希和回退见[诊断与回退](docs/installation.md)。Intel 蓝牙使用支持 Tahoe 的维护分支，原因与版本见[配置说明](docs/configuration.md)。
+## 测试与回退
 
-## 使用
+1. 备份数据和可启动的完整 EFI，核对 [BIOS 设置](docs/bios-settings.md)。将本分支的 `BOOT/`、`OC/` 整体复制到测试 U 盘的 `EFI/` 下，避免与旧目录合并。
+2. 建议将 Sequoia 安装到独立 APFS 宗卷或另一块盘。首次启动备好有线网络，按[安装与验证](docs/installation.md)测试硬件后再决定是否替换内置 EFI。
+3. 若测试失败，拔掉测试 U 盘，用原 EFI 启动保留的 Tahoe 系统。若已替换内置 EFI，用救急 U 盘启动后恢复原备份或 `master` 对应的整套 `BOOT/`、`OC/`。恢复 EFI 不会还原系统和数据。
 
-1. 按 [BIOS 清单](docs/bios-settings.md)核对设置，备份当前可启动的 EFI。
-2. 将仓库中的 `BOOT/`、`OC/` 整体复制到目标分区的 `EFI/` 下，先用 U 盘测试。
-3. 确认正常后再部署到系统盘；异常时恢复之前完整的 `BOOT/`、`OC/`，避免混用版本。
-
-系统使用 APFS；2026-12-04 晚重新检查，OpenCore 已部署到内置盘独立 EFI 分区 `disk0s1` 的 `/Volumes/EFI/EFI`。本次替换前已备份，详细步骤见[安装与回退](docs/installation.md)。不要将仓库中的机器标识直接用于其他机器。
-
-## 文档
-
-- [修复记录](docs/fixes.md)：USB、亮度、声卡、蓝牙。
-- [全部文档](docs/README.md)：电源诊断、BIOS、ACPI、组件版本和实机检查。
-- [维护资料](maintenance/)：来源、版本、SHA-256 与 ACPI 源码。
+[组件与配置](docs/configuration.md) · [全部文档](docs/README.md) · [来源和 SHA-256](maintenance/kext-releases.json) · [静态校验](maintenance/validation.json)
 
 原项目作者：[cc336625](https://github.com/cc336625)，感谢原始 EFI 与调校工作。
