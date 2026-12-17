@@ -23,7 +23,15 @@
 
 使用官方 OC 1.0.8 `Utilities/ocvalidate/ocvalidate.exe OC/config.plist` 检查配置；另外检查启用项文件引用、Kext 依赖顺序、发布包哈希和 USB 映射。静态校验无法代替目标机器的启动测试。
 
-## Wi-Fi 切换与回退（2026-12-04）
+## Tahoe 无线驱动更新与回退（2026-12-17）
+
+仓库采用 [ForbiddenItlwm 0.7.0-beta.4 Tahoe](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) 完整预发布包。上游已合入 HT 主信道校验和 `ether_ifattach()` 返回类型修复。配置和蓝牙驱动保持不变。发布包与文件哈希见[组件清单](../maintenance/kext-releases.json)。
+
+- 先用测试 U 盘引导，保留原内置 EFI 和救急 U 盘。用 `kmutil showloaded | grep -i ForbiddenItlwm` 核对新标识 `com.retropineaple.ForbiddenItlwm`。两个版本内部版本号均为 0.7.0，区分构建时应核对文件哈希。
+- 验证冷启动、2.4 GHz、主力 5 GHz、重启自动连接、睡眠唤醒和蓝牙。此前成功记录属于 htchan2。
+- 若出现回归，先用原 EFI 启动。需要回退驱动时，备份当前包后，用提交 `1c014c2` 中的完整 `OC/Kexts/ForbiddenItlwm.kext` 替换新版。两版配置相同，无需修改启动参数。不要使用 htchan1。
+
+## Wi-Fi 切换与回退历史（2026-12-04）
 
 - 使用上游 `v0.7.0-beta.2` 的 Tahoe 包，下载在本机 `D:\Project\.local\forbiddenitlwm`，并核对 GitHub asset digest 与上游 SHA256SUMS；目标机无需访问 GitHub。
 - 仓库和内置 EFI 将 itlwm 完整替换为 ForbiddenItlwm，仅 Darwin 25.x 启用。现有蓝牙组合保持原样；本机 iwm 硬件不支持 AirDrop，不安装 BTLEAdvFixup。首次切换保留原 boot-args，后续诊断参数见下文。

@@ -2,7 +2,9 @@
 
 [返回文档目录](README.md) · [实机诊断与回退](installation.md)
 
-当前 EFI 的 htchan2 在 **Windows 本机的 WSL Debian x86_64** 中交叉编译，目标为 macOS Tahoe 的 x86_64 Kext。目标 Mac 只接收完整驱动，不需要访问 GitHub，也未安装 Xcode。用户已确认这次产物能从内置 EFI 启动并连接主力 5 GHz 网络；睡眠唤醒和长期稳定性未完整验证。
+> 当前 `master` 使用上游 beta.4 Tahoe 包。本文仅供复现旧版和排查回归。
+
+旧版 htchan2 在 **Windows 本机的 WSL Debian x86_64** 中交叉编译，目标为 macOS Tahoe 的 x86_64 Kext。目标 Mac 只接收完整驱动，不需要访问 GitHub，也未安装 Xcode。用户已确认这次产物能从内置 EFI 启动并连接主力 5 GHz 网络；睡眠唤醒和长期稳定性未完整验证。
 
 ## 源码与工具版本
 
@@ -14,9 +16,9 @@
 | cctools-port | `ef969083aecf77dee1814d6961a06b88af23edef`，ld64 957.1 |
 | libdispatch | `swift-6.0-RELEASE`，仅用于构建主机上的链接器 |
 
-源码包和工具来源、SHA-256 见 [htchan1 调查记录](../maintenance/forbiddenitlwm-ht-channel-fix.json)中的来源字段；**该文件的 htchan1 二进制已弃用**。当前产物、补丁和构建辅助脚本哈希见 [htchan2 记录](../maintenance/forbiddenitlwm-htchan2.json)。
+源码包和工具来源、SHA-256 见 [htchan1 调查记录](../maintenance/forbiddenitlwm-ht-channel-fix.json)中的来源字段；**该文件的 htchan1 二进制已弃用**。旧版产物、补丁和构建辅助脚本哈希见 [htchan2 记录](../maintenance/forbiddenitlwm-htchan2.json)。
 
-本地另有 `D:\Project\ForbiddenItlwm` 克隆，分支 `fix/ht-primary-channel` 基于较新的 `next-release`，包含两个源码修复和回归测试。它用于整理贡献，**并不等于当前 EFI 的构建基线**。复现已实测版本时，应使用上表固定提交和本仓库补丁，不能直接用该分支 HEAD 替换基础源码。
+本地另有 `D:\Project\ForbiddenItlwm` 克隆，分支 `fix/ht-primary-channel` 基于较新的 `next-release`，包含两个源码修复和回归测试。它用于整理贡献，**并不等于 htchan2 的构建基线**。复现已实测版本时，应使用上表固定提交和本仓库补丁，不能直接用该分支 HEAD 替换基础源码。
 
 ## 已有环境：重新编译
 

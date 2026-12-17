@@ -6,7 +6,7 @@
 
 ## 驱动版本
 
-Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htchan1` 导致循环重启，已弃用。当前 htchan2 修正缺少返回值的问题，并回移 HT 主信道检查，部署内置 EFI 后用户确认启动和 5 GHz 连接修复。Intel 蓝牙采用明确支持 Tahoe 的维护分支。
+Wi-Fi 使用上游 Tahoe 预发布包。自 [0.7.0-beta.3](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.3) 起已包含 [PR #141](https://github.com/retropineaple/ForbiddenItlwm/pull/141) 的两项修复，当前版本无需本机打补丁。Intel 蓝牙沿用支持 Tahoe 的维护分支。
 
 | 组件 | 当前版本 | 说明 |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htc
 | SimpleHDA | 1.0.2 | 上游正式 RELEASE；仅 Darwin 25.x 启用 |
 | NVMeFix | 1.1.3 | NVMe 电源管理 |
 | RealtekRTL8111 | 发布包 v3.0.0，内部 CFBundleVersion 3.0.4 | 保留上游原始版本值 |
-| ForbiddenItlwm | 0.7.0-beta.2 + htchan2（内部版本 0.7.0） | 本机编译；仅 Darwin 25.x；用户确认内置启动和 5 GHz 连接正常 |
+| ForbiddenItlwm | 0.7.0-beta.4 Tahoe（内部版本 0.7.0） | 上游预发布包，仅 Darwin 25.x，新包待实测 |
 | IntelBluetoothFirmware / IntelBTPatcher | 2.5.3 | lshbluesky 的 Tahoe 维护分支 |
 | BlueToolFixup | 2.7.2 | 来自官方 BrcmPatchRAM 包，Intel 蓝牙也需要 |
 | VoodooPS2Controller | 2.3.7 | 键盘、鼠标、触控板插件；内含 VoodooInput 1.1.6 |
@@ -46,7 +46,7 @@ Wi-Fi 按用户要求采用 ForbiddenItlwm Tahoe，替代 HeliPort 方案；`htc
 - 核显仍使用原来可用的 Kaby Lake 兼容注入：平台 ID 0x591B0000、设备 ID 0x591B，以及内屏 EDID 和显存补丁。用户确认核显和亮度正常，实机报告 Metal 3、2048 MB 动态显存；HDMI 仍待测试。
 - 移除旧 SSDT-Cpu0Ist 及配套 CpuPm / Cpu0Ist 删表规则，保留 SSDT-PLUG 的 plugin-type=1 注入。实机确认 X86PlatformPlugin 已加载、machdep.xcpm.mode=1；短时采样观察到核心 C6 和动态频率，无系统温控/性能限制警告，长期温度和负载表现仍待测试。
 - **内置音频：已恢复设备识别。** Tahoe 26.7.3 原先缺少 AppleHDA，Lilu / AppleALC 已加载但音频设备为空。加入 SimpleHDA 1.0.2 RELEASE 后，实机已识别内置扬声器和麦克风，保留 layout-id=29。部署、验证范围与回退见[修复记录](fixes.md)。
-- Wi-Fi 使用 ForbiddenItlwm，已移除 itlwm 及其加载条目，不再使用 HeliPort。实机 PCI ID 为 `8086:24fb`，上游检查归入旧版 iwm 路径，仅支持普通 Wi-Fi，AirDrop 不受支持；保留 IntelBTPatcher，不添加 BTLEAdvFixup 或 `-btleadv`。原版此前重启及 2.4 GHz 已确认；用户确认 htchan2 内置启动及主力 5 GHz 连接修复，Wi-Fi 睡眠恢复和长期稳定性待实测。
+- Wi-Fi 使用 ForbiddenItlwm，已移除 itlwm 及其加载条目，不再使用 HeliPort。实机 PCI ID 为 `8086:24fb`，上游检查归入旧版 iwm 路径，仅支持普通 Wi-Fi，AirDrop 不受支持；保留 IntelBTPatcher，不添加 BTLEAdvFixup 或 `-btleadv`。旧版 htchan2 已验证内置启动和主力 5 GHz 连接。beta.4 需重新验证启动、连接及睡眠恢复。
 - 蓝牙已恢复控制器初始化：USB 设备 8087:0aa7 位于 HS03，UsbConnector 与 usb-port-type 均为 255；保持 IntelBluetoothFirmware / IntelBTPatcher 2.5.3、BlueToolFixup 2.7.2，补齐 NVRAM 后状态为 On、固件 v4352 c4352。配对、重启及睡眠后的蓝牙仍待验证，修复和回退见[修复记录](fixes.md)。
 - 新 VoodooPS2 的触控板手势、点击和键盘快捷键，以及 SMCBatteryManager 的电量/充电状态需要实测。电池的原有满电开机识别问题不承诺已修复。
 - 已修复实机插电满电时误报 Battery Power 的问题：主 EFI 启用 ACPSR 及配套重命名，macOS 下绕过 _PSR 附带的旧 CPU 调节逻辑，仍读取原固件缓存，没有强制设为插电。用户确认重启后显示 AC Power、ExternalConnected=Yes；满电时不充电、电流为零。拔电、重新插电及睡眠唤醒仍待验证。ACDIAG 诊断表暂时保留，证据、部署及回退见 [电源状态诊断说明](ac-power-diagnostic.md)。
@@ -84,7 +84,7 @@ USBX 的供电总值为 5100，而 USBPorts 中睡眠/唤醒总值为 2600/3200�
 - [AppleALC：Tahoe 的 AppleHDA 限制](https://github.com/acidanthera/AppleALC)
 - [Intel 蓝牙安装组合](https://openintelwireless.github.io/IntelBluetoothFirmware/FAQ.html)
 - [Intel 蓝牙 Tahoe 分支](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.3)
-- [ForbiddenItlwm 0.7.0-beta.2](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.2/docs/INSTALL.md)
+- [ForbiddenItlwm 0.7.0-beta.4](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) / [安装与仅 Wi-Fi 组合](https://github.com/retropineaple/ForbiddenItlwm/blob/v0.7.0-beta.4/docs/INSTALL.md)
 
 ## History
 
